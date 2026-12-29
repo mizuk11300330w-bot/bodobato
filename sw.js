@@ -1,5 +1,5 @@
 /* 一度開けば、電波がなくてもCPU戦が遊べるようにする。電波があれば、いつも新しい版を使う */
-const C="bsg-vsx93e5b8d2",F=["./","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
+const C="bsg-vsxc153c35b",F=["./","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{const k=(await caches.keys()).filter(x=>x.startsWith("bsg-")&&x!=C&&x!="bsg-font"),old=k.some(x=>!x.startsWith("bsg-vsx"));await Promise.all(k.map(x=>caches.delete(x)));await self.clients.claim();
  /* 自分で更新できない古い版を開いている画面は、ここで開き直す */
