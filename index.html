@@ -387,6 +387,13 @@ body.plan.raidg #g1,.raidg body.plan #g1{display:none}
 .raidg .plan:not(.load) #mid>.list>.sk>div>small{display:none}
 @media(max-height:600px){.raidg #mid h2{font-size:15px;padding:2px;margin:2px -8px;-webkit-text-stroke-width:4px}.raidg #mid h2 small,.raidg #mid h2 .threat{font-size:11px}.raidg #g1 .cell,.raidg.sd #g1 .cell{height:4vh}.raidg #g0 .cell{height:5.2vh}.raidg .slot .mini{width:40px}.raidg .rbossbar .pn>.fc img{width:28px}.raidg #mid .sum{font-size:10px}.raidg #mid>small{display:none}}
 @media(max-height:560px){.raidg #mid .sum{display:none}}
+#olb{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:60;font-size:12px;font-weight:900;padding:7px 10px;border-radius:99px;background:#fff;color:#241a19;border:2px solid #241a19}
+#olp{position:fixed;left:8px;right:8px;top:calc(48px + env(safe-area-inset-top,0px));max-width:420px;max-height:70vh;overflow:auto;margin:auto;z-index:70;background:#fff;color:#241a19;border:3px solid #241a19;border-radius:14px;padding:10px}
+.olr img{width:46px;height:42px;object-fit:contain;flex:none}.olr>div{flex:1;min-width:0}.olme{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;background:#f1f3f8;border-radius:10px;padding:8px;margin:8px 0;text-align:left}.olme small{width:100%;color:#555;line-height:1.5}#olp button.sel{background:var(--or);color:#fff;outline:none}#olp p{font:700 13px/1.6 sans-serif;padding:8px 2px}.olh,.olr{display:flex;justify-content:space-between;align-items:center;gap:8px}.olr{border-top:1px solid #ddd;padding:8px 0}.olr b,.olr small{display:block;text-align:left}.olr button,.olh button{font-size:13px;padding:8px 12px;margin:0}
+#oli{position:fixed;inset:0;z-index:80;background:#0008;display:grid;place-items:center;padding:16px}#oli>div{background:#fff;color:#241a19;border:3px solid #241a19;border-radius:14px;padding:16px;max-width:320px;text-align:center;font-weight:900}#oli button{margin:4px}
+#olw{position:fixed;left:8px;right:8px;top:calc(4px + env(safe-area-inset-top,0px));z-index:65;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#241a19;color:#fff;border-radius:10px;padding:5px 10px;font-size:12px}#olw button{font-size:12px;padding:5px 10px;margin:0}
+html.olwatch #app{padding-top:calc(46px + env(safe-area-inset-top,0px))}html.olwatch :is(#flag,#mb,#tn,#stb,#stp){display:none}
+#olb[hidden],#olp[hidden],#oli[hidden],#olw[hidden]{display:none}
 .or{color:#fff;font-weight:900;margin:14px 0 8px}
 #pw,#em1,#em2{width:100%;font-size:16px;padding:10px;border:0;border-radius:8px;margin-bottom:8px;user-select:text;-webkit-user-select:text}
 .onl{display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;font-size:13px}.onl i{width:12px;height:12px;border-radius:50%;background:#1fbf5b;border:2px solid #1d1b26;flex:none}.onl em{margin-left:auto;font-style:normal;color:#2c5ba8}#onn b{font-size:16px;color:#d81f10;font-weight:400}#onlist{display:flex;flex-direction:column;gap:6px}.onr{display:flex;gap:8px;align-items:center;background:#f1f3f8;border-radius:10px;padding:4px 8px;text-align:left}.onr img{width:46px;height:42px;object-fit:contain;flex:none}.onr p{margin:0}.onr b{font-size:14px;font-weight:400}.onr small{font-size:11px;color:#555}.onh{margin:0;font-weight:700}.onz{color:#666}#info .cfg small{margin-top:6px;color:#555;line-height:1.5}.creator.open{flex-direction:column;align-items:stretch}.mkv{display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 22px;text-align:center;font-size:10px}.creator.open .mkv img{width:104px}.creator:not(.open)>div{flex:none}.mkr{display:flex;gap:8px}.mkr button{flex:1;font-size:12px;padding:7px 4px}.mktabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mktabs button{font-size:11px;padding:8px 0;border-radius:9px;box-shadow:none}.mktabs .sel,.mkt.sel{background:var(--or);color:#fff;outline:none}.mkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.mkt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 1px;font-size:10px;border-radius:10px;box-shadow:none;border-width:2px;line-height:1.2}.creator .mkt img{width:100%;max-width:62px;height:52px;object-fit:contain}.mkt i{width:36px;height:36px;border-radius:50%;border:3px solid #1d1b26;margin:3px}.mkn{color:#c4180c;text-align:center}#raid .rinb2{flex-direction:column}.rrl{width:100%;color:#fff}.rrl summary{background:#1d1b26;border-radius:10px;padding:9px;font-size:13px}.rrl .list{margin-top:6px}#raid [hidden]{display:none!important}.codebox{font-size:40px;letter-spacing:6px;line-height:1.2;color:#fff;-webkit-text-stroke:5px #1d1b26;paint-order:stroke;text-align:center}.shbox{display:flex;flex-direction:column;gap:6px;margin:6px 0}.shbox[hidden]{display:none}.shbox button{width:100%}.invite{background:#ffd23f;border:3px solid var(--ol);border-radius:12px;padding:6px 10px;font-size:13px;text-align:center}
@@ -449,18 +456,22 @@ window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TES
    room:{emit:async(_,d)=>{pub({e:d,es:++es})},on(_,f){ev.add(f);return()=>ev.delete(f)},async leave(){if(links.get(room)==o)links.delete(room);ev.clear();setTimeout(()=>{dead=true;clearInterval(beat);document.removeEventListener("visibilitychange",vis);L.forEach(l=>l.close())},6000)}},
    get peers(){return[...ps.values()].filter(p=>Date.now()-p.at<12000).length}};
   links.set(room,o);return o}
- /* ----- いま開いている人：全員で「ここにいるよ」を流しあう ----- */
- window.HALL=(()=>{const me=rid(),ps=new Map,me_=()=>window.hallMe_?.();let L=[],state="wait",s=Date.now(),last=0,sent="",rep=0,said=false;
+ /* ----- いま開いている人：全員で「ここにいるよ」を流しあう。使い方は Claude版の room と同じ（peers / presence） ----- */
+ const hall=(()=>{const me=rid(),ps=new Map;let L=[],state="wait",s=Date.now(),last=0,mine={},show=true,said=false,tm=0,again=[],rep=0;try{show=localStorage.getItem("bb-online")!=="0"}catch{}
   const pub=o=>{const b=te.encode(JSON.stringify({s:++s,...o}));L.forEach(l=>l.send(me,b))};
-  const tell=()=>{const m=me_();if(m){last=Date.now();sent=JSON.stringify(m);said=true;pub(m)}else if(said){said=false;pub({x:1})}};
-  const got=(id,raw)=>{if(id==me||!/^[a-z0-9]{9}$/.test(id)||raw.length>1500)return;let m;try{m=JSON.parse(td.decode(raw))}catch{return}if(!m||!Number.isFinite(m.s))return;const p=ps.get(id);if(p&&m.s<=p.s)return;
-   if(m.x){if(p)ps.set(id,{s:m.s,at:0});return}if(!p&&ps.size>300)return;const hi=!p||!p.at;ps.set(id,m.q?{s:m.s,at:0}:{s:m.s,at:Date.now(),d:safe(m)});
-   /* はじめて見る人には、少しずらして自分のことも知らせる */
-   if((hi||m.q)&&!rep)rep=setTimeout(()=>{rep=0;tell()},300+Math.random()*1200)};
-  return{get state(){return state},tell,list(){return[...ps.values()].filter(p=>p.at&&Date.now()-p.at<32000).map(p=>p.d)},start(){if(L.length)return;L=HOSTS.map(u=>line(u,ROOT+"hall/",got,()=>{state="on";if(me_())tell();else pub({q:1})}));setTimeout(()=>{if(state=="wait")state="off"},15000);
-   setInterval(()=>{if(document.hidden)return;state=L.some(l=>l.ok)?"on":state=="wait"?"wait":"off";const m=me_();if((m?JSON.stringify(m):"")!=(m||said?sent:"")||!m&&said||m&&Date.now()-last>12000){if(Date.now()-last>1800||!m)tell()}for(const[k,p]of ps)if(Date.now()-(p.at||0)>120000&&!p.at)ps.delete(k);window.hallDraw_?.()},1000);
-   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(said)pub({x:1})}else{L.forEach(l=>l.kick());tell()}});addEventListener("pagehide",()=>said&&pub({x:1}))}}})();
- return{use:async k=>k=="db"?{doc:p=>link(p.split("/")[1]).doc(p)}:k=="room"?{join:async n=>link(n.slice(3)).room}:null}})();
+  const now=()=>{clearTimeout(tm);tm=0;if(document.hidden)return;if(show&&mine.st){last=Date.now();said=true;pub({p:mine})}else if(said){said=false;pub({x:1})}};
+  /* 変わった時は、とりこぼしに備えて少しあとにも送り直す */
+  const tell=()=>{if(!tm)tm=setTimeout(now,Math.max(0,120-(Date.now()-last)));again.forEach(clearTimeout);again=[900,2600].map(t=>setTimeout(now,t))};
+  const got=(id,raw)=>{if(id==me||!/^[a-z0-9]{9}$/.test(id)||raw.length>40000)return;let m;try{m=JSON.parse(td.decode(raw))}catch{return}if(!m||!Number.isFinite(m.s))return;const p=ps.get(id);if(p&&m.s<=p.s)return;
+   if(m.x){if(p)ps.set(id,{s:m.s,at:0});return}if(!p&&ps.size>300)return;const hi=!p||!p.at,ok=m.p&&typeof m.p=="object"&&!Array.isArray(m.p);ps.set(id,ok?{s:m.s,at:Date.now(),d:safe(m.p)}:{s:m.s,at:0});
+   if((hi&&ok||m.q)&&!rep)rep=setTimeout(()=>{rep=0;now()},200+Math.random()*900)};
+  L=HOSTS.map(u=>line(u,ROOT+"hall/",got,()=>{state="on";show&&mine.st?now():pub({q:1})}));setTimeout(()=>{if(state=="wait")state="off"},15000);
+  setInterval(()=>{if(document.hidden)return;state=L.some(l=>l.ok)?"on":state=="wait"?"wait":"off";if(Date.now()-last>11000)now();for(const[k,p]of ps)if(!p.at&&ps.size>150)ps.delete(k)},1000);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(said)pub({x:1})}else{L.forEach(l=>l.kick());now()}});addEventListener("pagehide",()=>said&&pub({x:1}));
+  window.HALL={get state(){return state},get show(){return show},setShow(v){show=v;try{localStorage.setItem("bb-online",v?"1":"0")}catch{}now()}};
+  return{peers:()=>[{peer:me,sameTab:true,isMe:true,kind:"viewer",presence:mine},...[...ps].filter(([,p])=>p.at&&Date.now()-p.at<32000).map(([k,p])=>({peer:k,sameTab:false,isMe:false,kind:"viewer",presence:p.d}))],
+   async presence(o){mine={...mine};for(const k in o)o[k]===null?delete mine[k]:mine[k]=o[k];tell()},onPeers:()=>()=>{}}})();
+ return{use:async k=>k=="db"?{doc:p=>link(p.split("/")[1]).doc(p)}:k=="room"?{...hall,join:async n=>link(n.slice(3)).room}:null}})();
 </script><div id="app">
 <div class="bar" id="s1"></div><div class="grid" id="g1"></div><div id="mid"></div><div class="grid" id="g0"></div><div class="bar" id="s0"></div>
 </div>
@@ -922,18 +933,7 @@ let making=false;
 let MK="c";
 function maker(){const L=LOOKS[0],tile=k=>LK[k].map((n,i)=>{LOOKS[99]={...L,[k]:i};return k=="c"||k=="g"&&i?`<button class="mkt ${L[k]==i?"sel":""}" data-look="${k}-${i}" aria-label="${LKN[k]} ${n}"><i style="background:${k=="c"?COLORS[i]:HATC[i]}"></i><span>${n}</span></button>`:`<button class="mkt ${L[k]==i?"sel":""}" data-look="${k}-${i}"><img src="${charArt(99,LD.w,"",k!="b")}" alt=""><span>${n}</span></button>`}).join("");
  return `<button id="make">${making?"キャラ作成を閉じる":"キャラをつくる"}</button><div class="creator ${making?"open":""}"><div class="mkv"><img src="${charArt(0,LD.w,making?"":"win",true)}" alt="あなたのキャラ">${making?`<img src="${charArt(0,LD.w,"",false)}" alt="うしろ姿"><span>まえ</span><span>うしろ</span>`:""}</div>${making?`<div class="mkr"><button id="mkrnd">🎲 おまかせ</button><button id="mkoff">さいしょにもどす</button></div><div class="mktabs">${Object.keys(LK).map(k=>`<button data-mk="${k}" class="${MK==k?"sel":""}">${LKN[k]}</button>`).join("")}</div>${MK=="g"&&!L.h?`<small class="mkn">先に「帽子」をえらぶと、色がつくよ</small>`:""}<div class="mkg">${tile(MK)}</div>`:""}</div>`}
-/* ===== オンラインの人 ===== */
-const HSTAT=["ホームにいる","友だちを待っている","対戦中","協力ボス戦の最中","CPUと対戦中"],HICON=["🏠","✋","⚔️","👹","🤖"];
-let showMe=true;try{showMe=localStorage.getItem("bb-online")!=="0"}catch{}
-const myStat=()=>{const b=document.body.className;if(RAIDG)return 3;if(document.querySelector("#raid")||document.querySelector("#mk"))return document.querySelector("#rsh:not([hidden]),#shb:not([hidden])")?1:0;if(b.includes("load"))return 0;return MODE=="net"?2:4};
-const hallMe=()=>({n:MYNAME,l:LOOKS[0],w:LD.w,t:myStat()});
-const hallList=()=>HALL.list().map(p=>({n:cleanName(p.n)||"ななし",l:cleanLook(p.l),w:W[p.w]?p.w:"sword",t:Number.isInteger(p.t)&&HSTAT[p.t]?p.t:0})).sort((a,b)=>(b.t==1)-(a.t==1)||(a.t||0)-(b.t||0));
-const hallText=()=>HALL.state=="on"?`いま <b>${hallList().length+(showMe?1:0)}人</b>`:HALL.state=="off"?"つながっていません":"確認中…";
-function hallDraw(){const e=document.querySelector("#onn"),t=hallText();if(e&&e._h!=t){e._h=t;e.innerHTML=t}const b=document.querySelector("#onlist");if(!b)return;
- const row=(p,me)=>{LOOKS[98]=p.l;return`<div class="onr"><img src="${charArt(98,p.w,"",true)}" alt=""><p><b>${p.n||"ななし"}${me?"（きみ）":""}</b><small>${HICON[p.t]} ${HSTAT[p.t]}</small></p></div>`},l=hallList();
- const h=`<p class="onh">${HALL.state=="on"?t:HALL.state=="off"?"つながっていません。電波のいい所で開き直してください":"確認中…"}</p>${HALL.state=="on"?(showMe?row(hallMe(),1):"")+l.slice(0,50).map(p=>row(p)).join("")+(l.length>50?`<small>ほか ${l.length-50}人</small>`:"")+(l.length?"":`<small class="onz">ほかには、まだだれもいません</small>`):""}`;if(b._h!=h){b._h=h;b.innerHTML=h}}
-function openHall(){closeInfo();document.body.insertAdjacentHTML("beforeend",`<div id="info"><div><button class="ix" aria-label="閉じる">✕</button><h3>🟢 オンラインの人</h3><div class="cfg"><div><b>自分も表示する</b><button id="onme"></button></div><small>ONにすると、このゲームを開いている人みんなに、名前とキャラが見えます。本名は使わないでね</small></div><div id="onlist"></div><button class="go">閉じる</button></div></div>`);
- const b=document.querySelector("#onme"),f=()=>{b.textContent=showMe?"ON":"OFF";b.className=showMe?"sel":""};f();b.onclick=e=>{e.stopPropagation();showMe=!showMe;try{localStorage.setItem("bb-online",showMe?"1":"0")}catch{}f();HALL.tell();hallDraw()};hallDraw()}
+const onText=()=>HALL.state=="on"?window.onCount?.()??"確認中…":HALL.state=="off"?"つながっていません":"確認中…";
 // 遊び方（開くたびに最初の1回。いつでもスキップ可）
 let tutSeen=false;
 function tutorial(){tutSeen=true;document.querySelector("#tut")?.remove();
@@ -1065,7 +1065,7 @@ function loadout(){return new Promise(res=>{document.body.className="plan load";
  const full=()=>LD.atk.length==4&&LD.set.length==5;
  const slot=(k,extra="",tag="")=>k?`<button class="lo-slot ${cur==k?"cur":""} ${extra}" data-slot="${k}">${img(k)}${tag}</button>`:`<span class="lo-slot empty">＋</span>`;
  const home=()=>{const ok=full(),mini_=k=>img(k);
-  return `<div class="lo-home">${img("title","ttl")}${APP.join?`<div class="invite">友だちからの招待！ 編成を決めたら「友だちの部屋に入る」</div>`:""}<div class="modes"><button data-mode="cpu" class="${MODE=="cpu"?"sel":""}">🤖 CPUと対戦</button><button data-mode="net" class="${MODE=="net"?"sel":""}">👥 フレンドと対戦</button><button data-mode="raid" class="${MODE=="raid"?"sel":""}">👹 協力ボス戦</button></div><button class="onl" id="onl"><i></i><span>オンライン</span><span id="onn">${hallText()}</span><em>見る</em></button>${MODE!="cpu"?"":`<div class="tab">CPUの強さ</div><div class="list row" style="min-height:0">${["よわい","ふつう","つよい","👹鬼"].map((n,i)=>`<button data-lv="${i}" class="${LV==i?"sel":""}" style="flex:1">${n}</button>`).join("")}</div>${LV==2?'<small class="oni">つよい：こちらの逃げ先とSPを読んで攻撃。相性のいい技と床を持ち込みます</small>':LV==3?'<small class="oni">鬼：つよいの頭脳に加えて、相手のHP+3、SP回復+1</small>':""}`}
+  return `<div class="lo-home">${img("title","ttl")}${APP.join?`<div class="invite">友だちからの招待！ 編成を決めたら「友だちの部屋に入る」</div>`:""}<div class="modes"><button data-mode="cpu" class="${MODE=="cpu"?"sel":""}">🤖 CPUと対戦</button><button data-mode="net" class="${MODE=="net"?"sel":""}">👥 フレンドと対戦</button><button data-mode="raid" class="${MODE=="raid"?"sel":""}">👹 協力ボス戦</button></div><button class="onl" id="onl"><i></i><span>オンライン</span><span id="onn">${onText()}</span><em>見る</em></button>${MODE!="cpu"?"":`<div class="tab">CPUの強さ</div><div class="list row" style="min-height:0">${["よわい","ふつう","つよい","👹鬼"].map((n,i)=>`<button data-lv="${i}" class="${LV==i?"sel":""}" style="flex:1">${n}</button>`).join("")}</div>${LV==2?'<small class="oni">つよい：こちらの逃げ先とSPを読んで攻撃。相性のいい技と床を持ち込みます</small>':LV==3?'<small class="oni">鬼：つよいの頭脳に加えて、相手のHP+3、SP回復+1</small>':""}`}
   <button class="lo-deck" id="edit"><span class="lo-h">いまの編成<em>✏️ 変える</em></span>
    <span class="lo-r"><i>武器</i>${mini_(LD.w)}<i>必殺</i>${mini_(W[LD.w].ult)}</span>
    <span class="lo-r"><i>技</i>${LD.atk.map(mini_).join("")}${LD.atk.length<4?`<b>あと${4-LD.atk.length}</b>`:""}</span>
@@ -1101,7 +1101,7 @@ function loadout(){return new Promise(res=>{document.body.className="plan load";
    $("#myname").oninput=e=>{MYNAME=cleanName(e.target.value);try{localStorage.setItem("bb-name",MYNAME)}catch{}};
    $("#make").onclick=()=>{making=!making;show()};
    all("[data-look]",e=>{const [k,v]=e.dataset.look.split("-");LOOKS[0][k]=+v;dress();try{localStorage.setItem("bb-look",JSON.stringify(LOOKS[0]))}catch{};show()});
-   all("[data-mk]",e=>{MK=e.dataset.mk;show()});{const sv=l=>{LOOKS[0]=cleanLook(l);dress();try{localStorage.setItem("bb-look",JSON.stringify(LOOKS[0]))}catch{};show()};if($("#mkrnd"))$("#mkrnd").onclick=()=>{se("coin");sv(Object.fromEntries(Object.keys(LK).map(k=>[k,(k=="a"||k=="k"||k=="b"||k=="g")&&R(2)?0:R(LK[k].length)])))};if($("#mkoff"))$("#mkoff").onclick=()=>sv({})}$("#onl").onclick=openHall;hallDraw();
+   all("[data-mk]",e=>{MK=e.dataset.mk;show()});{const sv=l=>{LOOKS[0]=cleanLook(l);dress();try{localStorage.setItem("bb-look",JSON.stringify(LOOKS[0]))}catch{};show()};if($("#mkrnd"))$("#mkrnd").onclick=()=>{se("coin");sv(Object.fromEntries(Object.keys(LK).map(k=>[k,(k=="a"||k=="k"||k=="b"||k=="g")&&R(2)?0:R(LK[k].length)])))};if($("#mkoff"))$("#mkoff").onclick=()=>sv({})}$("#onl").onclick=()=>window.openOnline?.();
    all("[data-lv]",e=>{LV=+e.dataset.lv;show()});
    $("#rules").onclick=()=>{rules=!rules;show();if(rules)$(".lo-rules").scrollIntoView({block:"nearest"})};
    if(rules){$("#hap").onclick=()=>{HAP=(HAP+1)%4;show()};$("#sdb").onclick=()=>{SD=!SD;show()}}
@@ -1689,7 +1689,7 @@ async function replay(){if(PLAYING||!REC.length)return;PLAYING=true;const frames
  document.documentElement.className=root;document.body.className=body;setTimeout(()=>PLAYING=false,50)}
 
 /* ===== オンライン対戦 ===== */
-let MODE="cpu",db,ME,FOE,ROOM,MATCH,subs=[];
+let AUTO=null,MODE="cpu",db,ME,FOE,ROOM,MATCH,subs=[];
 const dbReady=(async()=>db=await window.claude?.use("db")??null)();
 const path=k=>`rooms/${ROOM}/m/${MATCH}-${k}`;
 // リアルタイム通信（使えない環境では、これまでの保存型の通信だけで動く）
@@ -1734,24 +1734,24 @@ function lobby(){return new Promise(res=>{document.body.className="plan load";le
  mid(`<div><h2>対戦ルーム</h2><div class="tab">友だちと対戦</div><div class="list"><button class="go" id="mk" style="width:100%">部屋を作って友だちを呼ぶ</button><div class="shbox" id="shb" hidden><div class="codebox" id="cd"></div><button class="go" id="shr">友だちにリンクを送る</button></div><small id="msg" style="font-size:12px;line-height:1.6;color:#fff">部屋を作ると、友だちに送るリンクが出ます</small><div id="inb"><div class="or">── 友だちの部屋に入る ──</div><input id="pw" maxlength="30" placeholder="合言葉" autocomplete="off"><button id="join" style="width:100%">合言葉で入る</button></div></div><button id="back">編成に戻る</button></div>`);
  const msg=t=>{const e=$("#msg");if(e)e.textContent=t},id=run;
  $("#back").onclick=()=>{stop();start()};
- const go=async(host,mail)=>{if(busy)return;let key=$("#pw").value.trim();if(host&&key.length<4)key=APP.code();if(key.length<4)return msg("合言葉は4文字以上です");
+ const go=async(host,mail,inv)=>{if(busy)return;if(inv)$("#mk").hidden=$("#inb").hidden=true;let key=inv?"invite\n"+inv:$("#pw").value.trim();if(host&&key.length<4)key=APP.code();if(key.length<4)return msg("合言葉は4文字以上です");
   busy=true;msg("接続中…");
   try{await dbReady;if(!db)throw APP.noline();
    ROOM=await roomId(key);rtJoin();const ref=db.doc("rooms/"+ROOM),mine={name:MYNAME,ult:LD.ult,w:LD.w,atk:LD.atk,set:LD.set,look:LOOKS[0]};
    if(host){MATCH=Math.random().toString(36).slice(2,10);const first=R(2)?"h":"g";ME="h";FOE="g";
     await db.doc(path("hello-h")).set({j:JSON.stringify(mine)});signal("hello-h",mine);await ref.set({match:MATCH,first,t:Date.now(),ev:HAP,sd:SD});
-    msg("友だちを待っています…");$("#mk").hidden=$("#inb").hidden=true;$("#shb").hidden=false;$("#cd").textContent=key;$("#shr").onclick=()=>APP.share("v",key).then(t=>{if(t)$("#shr").textContent=t});
+    msg(inv?"相手とつないでいます…":"友だちを待っています…");$("#mk").hidden=$("#inb").hidden=true;if(!inv){$("#shb").hidden=false;$("#cd").textContent=key;$("#shr").onclick=()=>APP.share("v",key).then(t=>{if(t)$("#shr").textContent=t})}
     /* 待っている間は時刻を更新して、相手が「今も待っている部屋」だと分かるようにする */
     const beat=setInterval(()=>{if(id!=run)return clearInterval(beat);ref.set({match:MATCH,first,t:Date.now(),ev:HAP,sd:SD}).catch(()=>{})},2500);
     listen("hello-g",o=>{clearInterval(beat);if(id==run)res({foe:validLoad(o),first,ev:HAP,sd:SD})})}
    else{let d,r;
-    msg("友だちの部屋をさがしています…");$("#mk").hidden=true;
+    msg(inv?"相手とつないでいます…":"友だちの部屋をさがしています…");$("#mk").hidden=true;
     /* 部屋主がリンクを送るために席を外していても、もどってくるまで待つ */
-    for(let c=0;;c++){d=await ref.get();if(id!=run)return;r=d.exists&&d.data();if(r&&/^[a-z0-9]{1,12}$/.test(r.match))break;if(c==5)msg("友だちの部屋をさがしています… 友だちに、ゲームの画面を開いたまま待ってもらってください");await sleep(1000)}
+    for(let c=0;;c++){d=await ref.get();if(id!=run)return;r=d.exists&&d.data();if(r&&/^[a-z0-9]{1,12}$/.test(r.match))break;if(c==5&&!inv)msg("友だちの部屋をさがしています… 友だちに、ゲームの画面を開いたまま待ってもらってください");await sleep(1000)}
     MATCH=r.match;ME="g";FOE="h";if((await db.doc(path("hello-g")).get()).exists)throw"その部屋は満員です";
     await db.doc(path("hello-g")).set({j:JSON.stringify(mine)});signal("hello-g",mine);listen("hello-h",o=>{if(id==run)res({foe:validLoad(o),first:r.first=="g"?"g":"h",ev:num(r.ev,3),sd:r.sd!==false})})}
   }catch(e){busy=false;$("#mk").hidden=$("#inb").hidden=false;$("#shb").hidden=true;msg(typeof e=="string"?e:APP.noline())}};
- $("#mk").onclick=()=>go(true);$("#join").onclick=()=>go(false);if(APP.join?.kind=="v"){$("#pw").value=APP.join.code;APP.join=null;go(false)}})}
+ $("#mk").onclick=()=>go(true);$("#join").onclick=()=>go(false);if(AUTO){const v=AUTO;AUTO=null;go(v.host,false,v.key)}else if(APP.join?.kind=="v"){$("#pw").value=APP.join.code;APP.join=null;go(false)}})}
 // 回避する側の端末が結果を決め、攻撃側はそれを受け取る
 const cpuAttack=attack;
 const netAttack=async function(i,plan,id){const a=P[i],t=P[1-i];t.pos=4;closeInfo();draw();
@@ -2229,8 +2229,94 @@ raidSim=(n,games,hp,miss=.2)=>{const keep=[P,turn,players,sdOn];let win=0,turns=
  [P,turn,players,sdOn]=keep;se=s;flash=f;return{n,win:Math.round(100*win/games),turns:+(turns/games).toFixed(1)}};
 return main})();
 const moveBeforeRaid=move;move=function(i,to){const before=P[i].pos;moveBeforeRaid(i,to);if(RAIDG&&!i&&P[0].pos!=before)raidMoved?.()};
+/* ===== オンライン一覧・招待・観戦 ===== */
+(async()=>{
+ const R=await roomReady;if(!R||!R.peers||!R.presence)return;
+ const btn=document.createElement("button");btn.id="olb";const panel=document.createElement("div");panel.id="olp";panel.hidden=true;
+ const pop_=document.createElement("div");pop_.id="oli";pop_.hidden=true;const wbar=document.createElement("div");wbar.id="olw";wbar.hidden=true;
+ document.body.append(panel,pop_,wbar);
+ let watching=null,keep=null,sent=null,asked=null,handled=new Set(),lastBoard=null,frSent="",watchers=0,lastN=0;
+ const me_=()=>R.peers().find(p=>p.sameTab)?.peer;
+ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+ const button=(text,fn,cls)=>{const b=el("button",text,cls);b.onclick=()=>{se("tap");fn()};return b};
+ const nameOf_=p=>cleanName(p.presence.name)||"名無し"+String(p.peer).slice(-2);
+ const state=()=>{if(watching)return"watch";if($("#lesson"))return"lesson";if(mood=="menu")return"home";if(MODE=="raid")return"raid";
+  if(mood=="battle"||mood=="sudden")return"battle";if($("#mid .res"))return"done";return"wait"};
+ const LABEL={home:"ホーム",done:"ホーム",battle:"⚔️ バトル中",raid:"👹 ボス戦中",wait:"対戦の準備中",lesson:"チュートリアル中",watch:"👀 観戦中"};
+ const free=s=>s=="home"||s=="done";
+ const others=()=>R.peers().filter(p=>!p.sameTab&&p.kind!="agent"&&p.presence.st);
 
-window.hallMe_=()=>showMe?hallMe():null;window.hallDraw_=hallDraw;HALL.start();
+ /* --- 招待 --- */
+ const playInvite=(key,host)=>{if(watching)return;panel.hidden=true;pop_.hidden=true;closeInfo();stop();rtLeave();onStamp=onFoeStamp=null;MODE="net";AUTO={key,host};
+  document.body.classList.remove("editing");document.documentElement.classList.remove("sd");const id=++run;netPlay(id)};
+ const cancelInvite=()=>{sent=null;R.presence({inv:null});pop_.hidden=true};
+ const notice=(text,...buttons)=>{const box=el("div");box.append(el("p",text),...buttons);pop_.replaceChildren(box);pop_.hidden=false};
+ function invite(p){const key=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,"0")).join(""),n=Date.now();
+  sent={to:p.peer,key,n,name:nameOf_(p)};panel.hidden=true;R.presence({inv:{to:p.peer,key,n},ans:null});
+  notice(`${sent.name} さんを招待しました。返事を待っています…`,button("やめる",cancelInvite));
+  setTimeout(()=>{if(sent?.n==n){cancelInvite();flash("返事がありませんでした","count")}},30000)}
+ function checkInvites(){const mine=me_(),st=state();
+  if(sent){const p=others().find(p=>p.peer==sent.to),a=p?.presence.ans;
+   if(!p){cancelInvite();flash("相手がいなくなりました","count")}
+   else if(a&&a.to==mine&&a.n==sent.n){const s=sent;sent=null;pop_.hidden=true;
+    if(a.ok){playInvite(s.key,true);setTimeout(()=>R.presence({inv:null}),6000)}else{R.presence({inv:null});flash(`${s.name} さんは今は対戦できないそうです`,"count")}}
+   else if(!free(st))cancelInvite()}
+  if(asked){const p=others().find(p=>p.peer==asked.from);if(!p||p.presence.inv?.n!=asked.n||!free(st)){asked=null;pop_.hidden=true}return}
+  if(sent||!free(st))return;
+  for(const p of others()){const v=p.presence.inv;if(!v||v.to!=mine||typeof v.key!="string"||!/^[0-9a-f]{24}$/.test(v.key))continue;
+   const id=p.peer+":"+v.n;if(handled.has(id))continue;handled.add(id);asked={from:p.peer,n:v.n};
+   const reply=ok=>{asked=null;pop_.hidden=true;R.presence({ans:{to:p.peer,n:v.n,ok}});if(ok)playInvite(v.key,false)};
+   se("coin");notice(`${nameOf_(p)} さんから対戦の招待が来ました！（今の編成で戦います）`,button("対戦する",()=>reply(true),"go"),button("ことわる",()=>reply(false)));return}}
+
+ /* --- 一覧 --- */
+ function list(){const ps=others(),busy=!free(state());
+  const rows=ps.map(p=>{const s=p.presence.st,row=el("div",null,"olr"),who=el("div"),pic=el("img");LOOKS[98]=cleanLook(p.presence.look);pic.src=charArt(98,"sword","",true);pic.alt="";row.append(pic);
+   who.append(el("b",nameOf_(p)+(p.isMe?"（自分の別の画面）":"")),el("small",(LABEL[s]||"オンライン")+(s=="battle"&&p.presence.foe?`（vs ${cleanName(p.presence.foe)}）`:"")));row.append(who);
+   if(!HALL.show);else if(s=="battle")row.append(button("観戦する",()=>watch_(p),"go"));else if(free(s)&&!busy)row.append(button("招待する",()=>invite(p),"go"));return row});
+  const head=el("div",null,"olh");head.append(el("b","オンラインの人"),button("✕",()=>panel.hidden=true));
+  const me=el("div",null,"olme"),mb=button(HALL.show?"ON":"OFF",()=>{HALL.setShow(!HALL.show);list()},HALL.show?"sel":"");me.append(el("b","自分も表示する"),mb,el("small",HALL.show?"このゲームを開いている人みんなに、名前とキャラが見えます。本名は使わないでね":"ONにすると、招待と観戦ができます"));
+   panel.replaceChildren(head,me,...HALL.state!="on"?[el("p",HALL.state=="off"?"つながっていません。電波のいい所で開き直してください":"確認中…")]:rows.length?rows:[el("p","今は、ほかにだれもいません。友達がこのゲームを開くと、ここに表示されます。")])}
+ window.openOnline=()=>{se("tap");panel.hidden=!panel.hidden;if(!panel.hidden)list()};window.onCount=()=>`いま <b>${others().length+(HALL.show?1:0)}人</b>`;
+
+ /* --- 観戦される側：見ている人がいる時だけ、盤面の情報を送る --- */
+ const marks=(g,c)=>[...$(g).children].flatMap((e,k)=>e.classList.contains(c)?[k]:[]);
+ function frame(st){const planning=st=="battle"&&document.body.classList.contains("plan");
+  if(!planning&&P&&P.length==2&&P[0].cell.length==9&&P[1].cell.length==9)lastBoard={t:turn,f:FIRST,p:P.map((p,i)=>({...snap(p),w:p.w,sk:p.sk,mhp:p.mhp,base:p.base,look:{...LOOKS[i]},name:cleanName(i?FNAME:MYNAME)||(i?"相手":"プレイヤー")}))};
+  if(!lastBoard)return null;const res=$("#mid .res")?.textContent||"";
+  const msg=st=="done"?`${lastBoard.p[res.includes("WIN")?0:1].name} の勝ち！`:planning?"作戦タイム…":($("#ban .bjp")?.textContent||$("#mid h2")?.childNodes[0]?.textContent||"").replace(/\.\.\./,"…").slice(0,60);
+  return{...lastBoard,msg,warn:planning?[[],[]]:[marks("#g0","warn"),marks("#g1","warn")],hit:planning?[[],[]]:[marks("#g0","hit"),marks("#g1","hit")]}}
+
+ /* --- 観戦する側 --- */
+ const turnLabel=el("span");
+ function watch_(p){if(!free(state())){flash("ホームにいる時に観戦できます","count");return}
+  panel.hidden=true;cancelInvite();closeInfo();stop();rtLeave();onStamp=onFoeStamp=null;run++;
+  keep={name:MYNAME,fname:FNAME,looks:LOOKS.map(l=>({...l}))};watching={peer:p.peer,name:nameOf_(p),last:""};
+  document.body.classList.remove("editing");document.body.className="";document.documentElement.classList.remove("sd");mood="battle";beat=0;
+  P=[fighter("sword",[],[],"ult"),fighter("sword",[],[],"ult")];turn=1;FIRST=null;turnLabel.textContent="";
+  wbar.replaceChildren(el("b",`👀 ${watching.name} の試合を観戦中`),turnLabel,button("やめる",leave));wbar.hidden=false;document.documentElement.classList.add("olwatch");message("映像を待っています…");
+  R.presence({watch:p.peer})}
+ function message(t){mid("<h2></h2>");$("#mid h2").textContent=t}
+ function leave(){if(!watching)return;watching=null;wbar.hidden=true;document.documentElement.classList.remove("olwatch");R.presence({watch:null});MYNAME=keep.name;FNAME=keep.fname;LOOKS[0]=keep.looks[0];LOOKS[1]=keep.looks[1];dress();mood=null;start()}
+ function show_(){const p=others().find(p=>p.peer==watching.peer);if(!p){message("相手がいなくなりました");return}
+  const f=p.presence.fr;if(!f||!Array.isArray(f.p)||f.p.length!=2){if(!free(p.presence.st))return;if(watching.last)message("試合が終わりました");return}
+  const j=JSON.stringify(f);if(j==watching.last&&$("#mid h2"))return;watching.last=j;
+  f.p.forEach((o,i)=>{const t=P[i];apply(t,o||{});t.w=W[o?.w]?o.w:"sword";t.sk=A[o?.sk]?.ult?o.sk:"ult";t.mhp=num(o?.mhp,30)||10;t.base=num(o?.base,30)||10;LOOKS[i]=cleanLook(o?.look);i?FNAME=cleanName(o?.name):MYNAME=cleanName(o?.name)});
+  turn=num(f.t,999)||1;FIRST=f.f==0||f.f==1?f.f:null;dress();draw();turnLabel.textContent="TURN "+turn;
+  for(const c of["warn","hit"])[0,1].forEach(i=>{const cells=$("#g"+i).children;[...cells].forEach((e,k)=>e.classList.toggle(c,!!f[c]?.[i]?.includes?.(k)))});
+  message(typeof f.msg=="string"?f.msg.slice(0,60):"")}
+
+ let lastList="";
+ setInterval(()=>{const st=state(),mine=me_();if(!mine)return;
+  const patch={name:cleanName(watching?keep.name:MYNAME),look:watching?keep.looks[0]:LOOKS[0],st,foe:st=="battle"?cleanName(FNAME):null};
+  const pj=JSON.stringify(patch);if(pj!=lastN){lastN=pj;R.presence(patch)}
+  const w=others().filter(p=>p.presence.watch==mine).length;if(w>watchers&&st=="battle")flash(`👀 観戦されています（${w}人）`,"count");watchers=w;
+  const f=st=="battle"||st=="done"?frame(st):(lastBoard=null);const out=w&&f?f:null,j=out?JSON.stringify(out):"";
+  if(j!=frSent){frSent=j;R.presence({fr:out}).catch(()=>{})}
+  checkInvites();if(watching)show_();
+  const show=st=="home";if(!show)panel.hidden=true;const cn=$("#onn"),ct=onText();if(cn&&cn._h!=ct){cn._h=ct;cn.innerHTML=ct}
+  if(!panel.hidden){const k=JSON.stringify(others().map(p=>[p.peer,p.presence.name,p.presence.st,p.presence.foe,p.presence.look]))+st+HALL.state;if(k!=lastList){lastList=k;list()}}else lastList=""},300);
+})();
+
 if(APP.join)MODE=APP.join.kind=="r"?"raid":"net";
 start();
 </script></body></html>
