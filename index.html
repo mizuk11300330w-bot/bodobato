@@ -1064,7 +1064,7 @@ return{play,A,F,I,ST,W,TRAIT,GIVES,NOW,se,img,showInfo,confetti,setMute,get mute
    すごろく：3D版「ボードバトル3D」の駒の描き方を使った、育成すごろく
    ================================================================ */
 const SUGO=(()=>{
-const cv=document.querySelector("#c"),gl=cv.getContext("webgl",{antialias:true});let clock=0;
+const cv=document.querySelector("#c"),gl=cv.getContext("webgl",{antialias:true})||(()=>{/* 3Dが使えない端末：何もしない描画に差しかえて、ゲームは動かす */window.NO3D=1;const f=()=>1;return new Proxy({},{get:(_,k)=>/^[A-Z0-9_]+$/.test(String(k))?1:f})})();let clock=0;
 /* ---- 3Dの描画（3D版から） ---- */
 const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
 const T=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]),Sc=(x,y,z)=>new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]);
@@ -1814,7 +1814,7 @@ cv.onpointermove=e=>{if(dn&&mode=="board"){const p=loc(e),s=far?36:75;look=clamp
 cv.onpointerup=e=>{const d=dn;dn=null;if(!d||Math.hypot(loc(e)[0]-d[0],loc(e)[1]-d[1])>10)return;const[x,z]=ground(e);
  if(mode=="title")return;
  const i=N.findIndex((n,i)=>{const p=at(i);return Math.hypot(p[0]-x,p[1]-z)<.62});if(i<0)return;if(fork.tap){if(glow.includes(i))fork.tap(i);return}if(waitRoll){const k=cellOf(i);say(`${CELL[k].n}：${CELL[k].t}`)}};
-Promise.race([Promise.all([document.fonts.load('40px "Dela Gothic One"',"まち"),ART.ready]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>ART.ready).then(()=>{stageTex();title();requestAnimationFrame(frame);CLOUD.init();if(APP?.join)joinLink()});
+Promise.race([Promise.all([document.fonts.load('40px "Dela Gothic One"',"まち"),ART.ready]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>ART.ready).then(()=>{stageTex();title();requestAnimationFrame(frame);CLOUD.init();(async()=>{if(window.NO3D)await tell("3Dが表示できない","この端末かブラウザは、3Dに対応していないみたい。<strong>まちの絵は出ないけど、バトルや対戦はできる</strong>");if(APP?.join)joinLink()})()});
 return{/* 動作テスト用 */get S(){return S},set S(v){S=v},_:{score,rank,missions,slotUp,hallAdd,hallList,CLOUD,pack,box,toCode,fromCode,setup,versus,partyLobby,partyTurn,cross,goalAt,get PT(){return PT},note,mart,seaCell,maxHp,tako,cellOf,title,start,timing,step3,home,boss,fight,snap,putAll,hud,sky,happening,gamble,boxes,shop,sad,happy,lookAt,set speed(v){SPEED=v},get wait(){return waitRoll},fork,N,distFrom,set far(v){far=v}}};
 
 })();
