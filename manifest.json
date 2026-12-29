@@ -1,6 +1,6 @@
 {
- "name": "ボードバトル すごろく育成",
- "short_name": "ボドバト育成",
+ "name": "ボードバトル",
+ "short_name": "ボードバトル",
  "lang": "ja",
  "start_url": "./",
  "scope": "./",
