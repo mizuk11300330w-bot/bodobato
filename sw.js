@@ -1,9 +1,11 @@
-/* 一度開けば、電波がなくても1人用が遊べるようにする。電波があれば、いつも新しい版を使う */
-const C="bsg-vs60f56348",F=["./","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("bsg-")&&x!=C&&x!="bsg-font").map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+/* 一度開けば、電波がなくてもCPU戦が遊べるようにする。電波があれば、いつも新しい版を使う */
+const C="bsg-vsx93e5b8d2",F=["./","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{const k=(await caches.keys()).filter(x=>x.startsWith("bsg-")&&x!=C&&x!="bsg-font"),old=k.some(x=>!x.startsWith("bsg-vsx"));await Promise.all(k.map(x=>caches.delete(x)));await self.clients.claim();
+ /* 自分で更新できない古い版を開いている画面は、ここで開き直す */
+ if(old)for(const c of await self.clients.matchAll({type:"window"}))c.navigate(c.url).catch(()=>{})})()));
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!="GET")return;
  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return e.respondWith(caches.open("bsg-font").then(async c=>await c.match(r)||fetch(r).then(x=>{if(x.ok||x.type=="opaque")c.put(r,x.clone());return x})));
- if(u.origin!=location.origin||!u.href.startsWith(self.registration.scope))return;
+ if(u.origin!=location.origin||!u.href.startsWith(self.registration.scope)||u.pathname.endsWith("version.json"))return;
  const page=r.mode=="navigate";
- e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(page?"./":r);const net=fetch(r).then(x=>{if(x.ok)c.put(page?"./":r,x.clone());return x});net.catch(()=>{});if(!old)return net;return Promise.race([net.catch(()=>old),new Promise(s=>setTimeout(s,3500,old))])})())});
+ e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(page?"./":r);const net=(page?fetch(r.url,{cache:"no-cache"}):fetch(r)).then(x=>{if(x.ok)c.put(page?"./":r,x.clone());return x});net.catch(()=>{});if(!old)return net;return Promise.race([net.catch(()=>old),new Promise(s=>setTimeout(s,6000,old))])})())});
