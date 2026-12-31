@@ -1,0 +1,10 @@
+{
+  // ボードバトルの通知サーバー（Cloudflare Workers・無料プランで動く）
+  "name": "bodobato-push",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "vars": { "ORIGIN": "https://mizuk11300330w-bot.github.io", "APP": "https://mizuk11300330w-bot.github.io/bodobato/" },
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }]
+}
