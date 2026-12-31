@@ -947,7 +947,7 @@ let MYNAME="",FNAME="";try{MYNAME=cleanName(localStorage.getItem("bb-name"))}cat
 const nm=i=>i?FNAME||"相手":MYNAME||"あなた";
 let making=false;
 /* ===== 持ちもの・コイン・ガチャ・スキン ===== */
-const COST=10,WINCOIN=[2,5,8,15],LOSECOIN=[1,1,2,3],NETCOIN=12,NETLOSE=4,RAIDCOIN=10,RAIDLOSE=3,GK={w:["武器",()=>Object.keys(W),()=>W,1],a:["技",()=>Object.keys(A).filter(k=>!A[k].own&&!A[k].ult),()=>A,5],f:["床",()=>Object.keys(F),()=>F,5]};
+const COST=10,WINCOIN=[5,10,15,20],LOSECOIN=[2,3,5,7],NETCOIN=12,NETLOSE=4,RAIDCOIN=10,RAIDLOSE=3,GK={w:["武器",()=>Object.keys(W),()=>W,1],a:["技",()=>Object.keys(A).filter(k=>!A[k].own&&!A[k].ult),()=>A,5],f:["床",()=>Object.keys(F),()=>F,5]};
 const SKINS=()=>Object.keys(LK).filter(k=>k!="c"&&k!="g").flatMap(k=>LK[k].map((_,i)=>k+"-"+i).slice(k=="e"?3:1));
 let OWN={w:[],a:[],f:[],s:[],coin:0,free:{w:1,a:5,f:5}},gachaSeen=false;
 /* 保存を読む。この版が知らない名前は使わないが、保存からは消さずに持っておく（古い版が一度開いても、新しい品が消えないように） */
@@ -992,6 +992,8 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"1231-7",d:"12/31",h:"もらえるコインが増えました",s:[
+ {t:"CPU戦のコイン（勝ち／負け）",rows:[["よわい","2／1","5／2","up"],["ふつう","5／1","10／3","up"],["つよい","8／2","15／5","up"],["鬼","15／3","20／7","up"]]}]},
 {id:"1231-6",d:"12/31",h:"武器の調整とおわびコイン",s:[
  {t:"🪙 おわび",l:["いつも遊んでくれている人へ、おわびとして <b>10コイン</b>をくばりました"]},
  {t:"武器の特性",rows:[["まほうステッキ","HP3以下","HP5以下","up"],["めざまし時計","ゲージ8","ゲージ5","down"]],l:["ビニールのヤリ：相手のHPが<b>8以上</b>なら威力+2（前は、満タンなら+3）"]},
@@ -2571,7 +2573,7 @@ r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。技�
 
 ownInit();giftTake();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 20:38-d35667";let updAt=0;
+const APPV="12/31 21:01-3ebf74";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
