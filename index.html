@@ -423,7 +423,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();APP.ask=e;document
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b7/";
+window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b8/";
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
  const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>(x%36).toString(36)).join("");
  /* 1本の線。切れたら、つなぎなおす */
@@ -525,7 +525,7 @@ I.hammer="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAABuCAIAAABJObGsAAAR
 const TRAIT={sword:["めまい斬り","混乱中の相手に威力+2"],gun:["びしょぬれ","命中すると相手のSP-1"],hammer:["ガードくだき","まもりの盾を壊して無視する"],
 bow:["追い打ち","相手のSPが3以下なら威力+2"],pan:["追いつめ","封印中の相手に威力+2"],broom:["かき集め","命中すると自分のSP+1"]};
 const edge=(a,t)=>W[a.w].add?.(a,t)||0;
-const proc=(a,t)=>edge(a,t)>0||!!W[a.w].hit||!!W[a.w].ig&&has(t,"guard")>0;
+const proc=(a,t)=>edge(a,t)>0||!!W[a.w].hit&&!W[a.w].pr||!!W[a.w].ig&&has(t,"guard")>0;
 // 命中したときのダメージ（予想表示と実際の計算で共通）
 // サドンデス：5ターンが終わった後（6ターン目）から威力が上がる
 // SD=設定、sdOn=今の対戦で使うか（通信対戦はホストの設定）
@@ -625,7 +625,7 @@ I.title="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwME
 /* 見た目の種類：ここに足すと、選ぶ画面にも出る */
 
 /* 保存データの控え。武器・技・床・スキン・コイン・編成・見た目・名前。更新では消さない。こわれていたら控えから戻す */
-const SAVES=["bb-own","bb-deck","bb-look","bb-name","bb-login","bb-news","bb-fid"],saveOK=(k,v)=>{if(typeof v!="string")return false;if(k=="bb-name"||k=="bb-news")return true;try{const o=JSON.parse(v);return!!o&&typeof o=="object"&&(k!="bb-own"||[o.w,o.a,o.f,o.s].every(Array.isArray))}catch{return false}};
+const SAVES=["bb-own","bb-deck","bb-look","bb-name","bb-login","bb-news","bb-fid","bb-gift"],saveOK=(k,v)=>{if(typeof v!="string")return false;if(k=="bb-name"||k=="bb-news")return true;try{const o=JSON.parse(v);return!!o&&typeof o=="object"&&(k!="bb-own"||[o.w,o.a,o.f,o.s].every(Array.isArray))}catch{return false}};
 function saveCopy(){try{for(const k of SAVES){const v=localStorage.getItem(k);if(saveOK(k,v))localStorage.setItem(k+"-copy",v)}}catch{}}
 try{for(const k of SAVES)if(!saveOK(k,localStorage.getItem(k))){const c=localStorage.getItem(k+"-copy");if(saveOK(k,c))localStorage.setItem(k,c)}}catch{}
 addEventListener("pagehide",saveCopy);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveCopy()});
@@ -707,10 +707,10 @@ curseout:{n:"呪い解放",c:2,p:2,aim:1,t:"2×2を攻撃。相手の呪い1つ�
 steal:{n:"どろぼう手",c:3,p:2,steps:1,need:1,t:"相手がいる縦3マスを一斉に攻撃。当たると相手のバフをうばう",x:()=>[1,4,7],stage:(m,at,i,pos)=>colOf(pos)},
 needle:{n:"毒ばり",c:2,p:1,aim:1,t:"2×2を攻撃。当たると毒を付与",x:k=>A.boom.x(k)}});
 // 命中後の追加効果。loot=命中前に相手が持っていたバフ、th=反撃を受けるか
-const lootOf=t=>t.st.filter(x=>!x.z&&BUFF.includes(x.k)&&x.k!="thorn"&&x.k!="guard").map(x=>x.k);
+const lootOf=t=>t.st.filter(x=>x.z!=1&&BUFF.includes(x.k)&&x.k!="thorn"&&x.k!="guard").map(x=>x.k);
 function afterHit(q,a,t,loot,th){if(q.k=="burst")a.st=a.st.filter(x=>!BUFF.includes(x.k));
  if(q.k=="curseout"&&has(t,"curse")){t.st=t.st.filter(x=>x.k!="curse");flash("呪い解放！")}
- if(q.k=="steal"&&loot.length){loot.forEach(k=>give(a,k,DUR[k]));flash("バフをうばった！")}
+ if(q.k=="steal"&&loot.length){loot.forEach(k=>k=="guts"?gutsN(a):give(a,k,DUR[k]));flash("バフをうばった！")}
  if(q.k=="drain"){a.hp=Math.min(a.mhp,a.hp+2);se("heal");flash("HPを吸収！")}
  if(q.k=="hpvamp"){a.hp=Math.min(a.mhp,a.hp+2);se("heal");flash("HPを吸収！")}
  if(q.k=="hpfeed"){a.sp=Math.min(a.max,a.sp+2);flash("SP+2！")}
@@ -840,12 +840,12 @@ metro:WP("メトロノーム","umetro","リズム",[0,0,0],"ノリノリ","偶�
 net:WP("虫とりあみ","unet","妨害",[0,0,1],"つかまえた","命中すると相手の必殺ゲージ-3",{hit:(a,t)=>t.ult=Math.max(0,(t.ult||0)-3)}),
 scissors:WP("工作ばさみ","usci","妨害",[1,0,0],"ちょきん","相手にバフがあると威力+1。命中するとバフを1つ切り取る",{add:(a,t)=>t.st.some(x=>BUFF.includes(x.k))?1:0,hit:(a,t)=>{const i=t.st.findIndex(x=>BUFF.includes(x.k));if(i>=0)t.st.splice(i,1)}}),
 magnet:WP("でか磁石","umag","攻撃",[0,0,1],"ひきよせ","まん中にいる相手に威力+1。命中した相手はまん中へ引き寄せる",{add:(a,t)=>t.pos==4?1:0,hit:(a,t)=>shove(t,4)}),
-ice:WP("かき氷マシン","uice","妨害",[0,0,0],"ひんやり","命中すると相手を「鈍足」にする（1ターンに1回）",{hit:(a,t)=>{if(once(a,"w1"))give(t,"slow",2)}}),
+ice:WP("かき氷マシン","uice","妨害",[0,0,0],"ひんやり","命中すると50%の確率で相手を「鈍足」にする（1ターンに1回まで）",{pr:1,hit:(a,t,r)=>{if(r<.5&&once(a,"w1")){give(t,"slow",2);flash("ひんやり！")}}}),
 mega:WP("応援メガホン","ult5","逆転",[0,1,0],"逆境の応援","ターンの始めに相手よりHPが少ないと、攻撃力UP",{turn:(p,o)=>{if(p.hp<o.hp)give(p,"up",1)}})};
 for(const k in W)delete W[k];Object.assign(W,WEAPONS);
 for(const k in W){const w=W[k],s=[["威力",w.pw],["SP上限",w.sp],["HP",w.hp]].filter(x=>x[1]).map(([n,v])=>n+(v>0?"+":"")+v).join("・");w.t=(s?s+"｜":"")+"特性【"+w.tn+"】"+w.td;TRAIT[k]=[w.tn,w.td]}
 /* 武器の特性を呼び出す。wHit は技が最初に当たったときに1回 */
-function wHit(q,a,t){A[q.k].on?.(a,t);W[a.w].hit?.(a,t);W[t.w]?.hurt?.(t,a)}
+function wHit(q,a,t){A[q.k].on?.(a,t);W[a.w].hit?.(a,t,q.roll==null?Math.random():q.roll*7919%1);W[t.w]?.hurt?.(t,a)}
 const wTurn=(p,o)=>W[p.w].turn?.(p,o);
 /* アイコン */
 {const w=(c,b)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="92" height="92" rx="14" fill="${c}" stroke="#fff" stroke-width="7"/>${b}</svg>`);
@@ -911,7 +911,7 @@ sup("hpcry","闘志の叫び",2,"HPを払って攻撃力+1を1つ付ける",a=>g
 sup("hpiron","鉄のかくご",2,"HPを払って盾を1つ付ける（次のダメージ-1）",a=>give(a,"guard",2),me=>has(me,"guard")?-1:1,"盾","かくごの盾！");
 sup("hpthorn","いばらの構え",2,"HPを払って反撃を1つ付ける",a=>give(a,"thorn",2),me=>has(me,"thorn")?-1:1,"棘","反撃の構え！");
 sup("hpclear","心頭めっきゃく",4,"HPを払って自分のデバフをすべて消す",a=>{a.st=a.st.filter(x=>BUFF.includes(x.k))},me=>me.st.filter(x=>!BUFF.includes(x.k)).length*1.3-1,"浄","すっきり！");
-sup("hpguts","いのちの炎",1,"HPを払って根性を付ける：やられる攻撃を1回だけHP1で耐える",a=>give(a,"guts",1),me=>has(me,"guts")||me.hp>6?-1:1.6,"炎","根性が燃えた！");
+sup("hpguts","いのちの炎",1,"HPを払って根性を付ける：やられる攻撃を1回だけHP1で耐える",a=>gutsN(a),me=>has(me,"guts")||me.hp>6?-1:1.6,"炎","根性が燃えた！");
 sup("hpgrudge","うらみの念",3,"HPを払って相手に弱気と鈍足を付ける",(a,t)=>{give(t,"down",2);give(t,"slow",2)},(me,foe)=>has(foe,"down")?-1:1.2,"念","相手に弱気と鈍足");}
 /* 状態異常アイコン（枠内に全部収まる形） */
 {const V=(c,b)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="92" height="92" rx="18" fill="${c}" stroke="#1d1b26" stroke-width="8"/>${b}</svg>`);
@@ -992,6 +992,10 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"1231-5",d:"12/31",h:"おわびのコインと調整",s:[
+ {t:"🪙 おわび",l:["いつも遊んでくれている人へ、おわびとして <b>10コイン</b>をくばりました"]},
+ {t:"根性",rows:[["こんじょうのゆか：バッテリー","3","2","up"],["こんじょうのゆか：置ける数","3個","1個","down"]],l:["技「いのちの炎」の根性は、次の相手の攻撃が終わるまで続きます"]},
+ {t:"かき氷マシン",rows:[["特性「ひんやり」","必ず鈍足","50%で鈍足","down"],["必殺技「大氷結」","SP-3と鈍足","鈍足だけ","down"]],l:["大氷結は、これまで通りHPも1けずります"]}]},
 {id:"1231-4",d:"12/31",h:"床のバランスを調整",s:[
  {t:"床のバッテリー",rows:[["毎ターン使える数","3","4","up"]]},
  {t:"こんじょうのゆか",rows:[["使うバッテリー","2","3","down"],["根性がつく長さ","3ターン","踏んだターンだけ","down"]],l:["ダメージを受けたら、根性は消えます","床は2ターン残ります（前と同じ）"]}]},
@@ -1006,6 +1010,12 @@ const NEWS=[
 {id:"1231-1",d:"12/31",h:"覚醒とHP技の調整",s:[{l:["覚醒：攻撃力+2→+1、盾2→1","HPを払う技の多くを♥1ずつ重くしました","気合いため：♥2で⚡+4 → ♥3で⚡+3","チュートリアルに、⚡の回復・床の上書き・マウント・HP技を追加"]}]},
 {id:"1230-1",d:"12/30",h:"ログインボーナス",s:[{l:["毎日0時に、コインや好きな武器・技・床がもらえます"]}]},
 {id:"1229-1",d:"12/29",h:"ガチャとコイン",s:[{l:["武器・技・床のガチャと、対戦でもらえるコインとスキン","武器・技・床・コインのバランス調整"]}]}];
+/* 配布：id ごとに1回だけ。前から遊んでいる人にだけ配る（はじめての人は受け取りずみにする） */
+const GIFTS=[["1231-5",10]];
+function giftTake(){let g=[];try{const v=JSON.parse(localStorage.getItem("bb-gift"));if(Array.isArray(v))g=v}catch{}
+ const left=GIFTS.filter(x=>!g.includes(x[0]));if(!left.length)return;ownLoad();loginLoad();
+ const old=OWN.w.length+OWN.a.length+OWN.f.length+OWN.s.length||LOGIN.n;try{localStorage.setItem("bb-gift",JSON.stringify([...g,...left.map(x=>x[0])]))}catch{return}
+ if(old){for(const x of left)OWN.coin+=x[1];ownSave()}else saveCopy()}
 let newsSeen="";
 const newsLoad=()=>{try{newsSeen=localStorage.getItem("bb-news")||newsSeen}catch{}return newsSeen},newsMark=()=>{newsSeen=NEWS[0].id;try{localStorage.setItem("bb-news",newsSeen);saveCopy()}catch{}};
 /* まだ見ていないお知らせ。はじめて遊ぶ人には出さない */
@@ -1056,7 +1066,7 @@ function tutorial(){tutSeen=true;document.querySelector("#tut")?.remove();
    [bd("r",{4:EN_,3:img("poison")+FG}),"マスに置く"],
    [bd("r",{4:EN_,3:img("poison")}),"相手がよけて動くと…"],
    [bd("r",{3:EN_+pop("ドクッ！")}),"ワナが発動！"]]
-   ,["置ける数は<b>バッテリー</b>の分だけ（毎ターン4）","同じ床は1つの盤面に3個まで（立ち入り禁止は1個）。中央には置けない","床は踏むか、時間がたつと消える。自分用の床もある","前からある床には<b>上書き</b>できる（相手の盤でも自分の盤でも）","同じターンに同じマスへ置き合うと<b>マウント</b>勝負。1/2の抽選で、勝った方の床だけ残る"]],
+   ,["置ける数は<b>バッテリー</b>の分だけ（毎ターン4）","同じ床は1つの盤面に3個まで（立ち入り禁止とこんじょうは1個）。中央には置けない","床は踏むか、時間がたつと消える。自分用の床もある","前からある床には<b>上書き</b>できる（相手の盤でも自分の盤でも）","同じターンに同じマスへ置き合うと<b>マウント</b>勝負。1/2の抽選で、勝った方の床だけ残る"]],
   ["② 攻撃をえらぶ","技を<b>3つまで</b>選ぼう。<br>攻撃も移動も<b>SP</b>を使うよ。",[
    [bd("r",{4:EN_})+`<div class="dtool">${img("cross")}${FG}</div>`+sp(5),"技をえらぶ"],
    [bd("r",{4:EN_+FG})+sp(5),"ねらうマスを決める"],
@@ -1236,7 +1246,7 @@ const shield=p=>has(p,"guard")+(p.awUsed===turn?0:aw(p));
 /* 身軽と鈍足以外は重ねがけできる。3枠が埋まったら：一番右のバフを上書き。バフはデバフを上書きできない */
 const SINGLE=["light","slow","awake","guts"];
 // 攻撃のダメージを受ける。根性があれば、やられる攻撃を1回だけHP1で耐える
-const gutsF=p=>{if(p.st.some(x=>x.k=="guts"&&!x.z))return;give(p,"guts",1);const g=p.st.find(x=>x.k=="guts");if(g)g.z=1},nick=p=>{p.st=p.st.filter(x=>!x.z)};
+const gutsN=p=>{give(p,"guts",2);const g=p.st.find(x=>x.k=="guts");if(g)g.z=2},gutsEnd=p=>{p.st=p.st.filter(x=>x.z!=2)},gutsF=p=>{if(p.st.some(x=>x.k=="guts"&&x.z!=1))return;give(p,"guts",1);const g=p.st.find(x=>x.k=="guts");if(g)g.z=1},nick=p=>{p.st=p.st.filter(x=>x.z!=1)};
 function hurt(t,d){if(d>=t.hp&&t.hp>0&&has(t,"guts")){t.st=t.st.filter(x=>x.k!="guts");t.hp=1;flash("根性でHP1！")}else{t.hp=Math.max(0,t.hp-d);if(d>0)nick(t)}}
 const conf=p=>{const n=has(p,"shock");return n?.15+.15*n:0};
 function give(p,k,d){if(SINGLE.includes(k))p.st=p.st.filter(s=>s.k!=k);const e={k,d};
@@ -1267,9 +1277,9 @@ function end(win){run++;mood=null;se(win?"win":"lose");dodging=false;document.bo
 const over=()=>P[0].hp<=0||P[1].hp<=0;
 
 // 床は種類ごとに、1つのフィールドに3個まで（立ち入り禁止だけは1個）
-for(const k in F)if(k!="block"&&k!="smoke")F[k].t+="（各フィールド3個まで）";
+for(const k in F)if(k!="block"&&k!="smoke")F[k].t+=k=="guts"?"（自分のフィールドに1個まで）":"（各フィールド3個まで）";
 F.smoke.t+="。「自」の青い煙は自分、「敵」の赤い煙は相手が置いたもの";
-const overMax=(p,k,f)=>f!="smoke"&&f!="block"&&p.cell[k].f!=f&&p.cell.filter(x=>x.f==f).length>=3;
+const FMAX=f=>f=="guts"?1:3,overMax=(p,k,f)=>f!="smoke"&&f!="block"&&p.cell[k].f!=f&&p.cell.filter(x=>x.f==f).length>=FMAX(f);
 function place(side,k,f,o=0){const p=P[side],c=p.cell[k];if((k==4&&p.cell.length==9)||overMax(p,k,f))return false;
  if(f=="smoke"){c.s=F.smoke.d;c.so=o;return true}
  if(f=="block"&&p.cell.some(x=>x.f=="block"))return false;
@@ -1294,7 +1304,7 @@ function setting(){return choose(done=>{const E=EN+(W[P[0].w].en||0);let en=E,se
   if(f.to==1&&side==0)return show("これは相手の床に置きます");
   if(f.to==0&&side==1)return show("この床は自分の床に置きます");
   if(c==4&&P[side].cell.length==9)return show("中央には置けません");if(put.some(q=>q[0]==side&&q[1]==c&&(q[2]=="smoke")==(k=="smoke")))return show("そこには置けません");
-  if(overMax(P[side],c,k))return show("同じ床は1つのフィールドに3個までです");if(P[side].cell.length==25&&k=="smoke")return show("ボスの盤には煙を置けません");
+  if(overMax(P[side],c,k))return show(k=="guts"?"こんじょうのゆかは1個までです":"同じ床は1つのフィールドに3個までです");if(P[side].cell.length==25&&k=="smoke")return show("ボスの盤には煙を置けません");
   const h=keep();if(!place(side,c,k))return show("そこには置けません");hist.push(h);
   put.push([side,c,k]);se("set");en-=f.c;sel=null;draw();show()};
  const show=msg=>{mid(`<div class="bord">FIELD BOARD<div class="row">${mini(1)}${mini(0)}</div></div><div class="tab">SETTING SKILL <em>残り<span id="time">${left()}</span>s</em></div><div class="list">${P[0].set.map(k=>[k,F[k]]).map(([k,f])=>card(k,f.n,f.t,f.c,sel==k,f.c>en," ["+f.d+"T]")).join("")}</div>${SETNOTE?`<small class="setnote">${SETNOTE}</small>`:""}<small>${msg||"アイコンをマスへドラッグ（タップでも可）"}</small><div class="row redo"><button id="undo" ${hist.length?"":"disabled"}>↩ 1つ戻す</button><button id="reset" ${hist.length?"":"disabled"}>⟲ 全部やり直す</button></div><div class="row"><button class="go" id="ok">SETTING FINISH</button><span class="bord">SKILL ENERGY ${"▮".repeat(en)+"▯".repeat(Math.max(0,E-en))}</span></div>`);
@@ -1327,7 +1337,7 @@ const NOW={"f:glue":"50%でそのターン中は移動できない","f:bomb":"�
 const DUR={poison:2,curse:4,shock:2,seal:2,weak:2,guard:2,light:1,up:2,down:2,slow:2,thorn:2,regen:2,awake:2,guts:1};
 const BUFF=["guts","up","guard","light","thorn","regen","awake"];
 const stIcon=k=>k=="par"?"par":k=="guard"?"guard2":SI[k]||k;
-const kind=k=>BUFF.includes(k)?"バフ":"デバフ",span=k=>k=="seal"?"次の攻撃計画の1回":DUR[k]+"ターン";
+const kind=k=>BUFF.includes(k)?"バフ":"デバフ",span=k=>k=="guts"?"床は踏んだターン、技は次の相手の攻撃まで":k=="seal"?"次の攻撃計画の1回":DUR[k]+"ターン";
 const chips=key=>(GIVES[key]||[]).map(k=>`<span class="chip ${BUFF.includes(k)?"b":"d"}">${img(stIcon(k))}${kind(k)}「${ST[k][0]}」${key=="a:mine"?"50%":""}を付与 <i data-info="s:${k}" role="button" onclick="">🔍</i></span>`).join("")+(NOW[key]?`<span class="chip n">効果：${NOW[key]}</span>`:"");
 // 重ねて付いたときの効果（1個・2個・3個）
 const STK={up:["与えるダメージ",["+1","+2","+3"]],down:["与えるダメージ",["-1","-2","-3"]],weak:["受けるダメージ",["+1","+2","+3"]],
@@ -1345,7 +1355,7 @@ const defPlus=p=>has(p,"weak")-shield(p);
 function statTable(){const [me,foe]=P,sk=(a,t)=>A[a.sk].p?calcDmg(a,A[a.sk],t,!W[a.w].ig?shield(t):0):"—";
  const rows=[["HP",p=>`${p.hp}/${p.mhp}`],["SP",p=>`${p.sp}/${p.max}`],["攻撃力の増減",p=>signed(atkPlus(p))],["受けるダメージの増減",p=>signed(defPlus(p))],["必殺技の威力",p=>sk(p,p==me?foe:me)],["必殺ゲージ",p=>`${p.ult||0}/${ULT}`]];
  return`<table class="stt"><tr><th></th><th class="me">自分</th><th class="en">相手</th></tr>${rows.map(([n,f])=>`<tr><td>${n}</td><td>${f(me)}</td><td>${f(foe)}</td></tr>`).join("")}<tr><td>武器</td><td>${W[me.w].n}</td><td>${W[foe.w].n}</td></tr></table><small>攻撃力の増減＝武器・攻撃力UP・弱気・サドンデス・ハプニングの合計。必殺技の威力は、今の相手に1回当てた場合の数値です。</small>`}
-const stList=p=>p.st.map(x=>stRow(x.k,x.k=="seal"?(x.d<2?"今回の計画で封印":"次の攻撃計画で封印"):`あと${x.d}ターン`)).join("")||"<small>バフ・デバフはありません</small>";
+const stList=p=>p.st.map(x=>stRow(x.k,x.k=="seal"?(x.d<2?"今回の計画で封印":"次の攻撃計画で封印"):x.z==2?"次の相手の攻撃まで":`あと${x.d}ターン`)).join("")||"<small>バフ・デバフはありません</small>";
 function infoHTML(key){
  if(key[0]=="b"){const i=+key[2];return`<p><b>${i?"相手":"自分"}のフィールド</b></p><div class="big ${i?"r":""}">${P[i].cell.map(c=>{const f=c.f&&!hidden(c,0),x=f?c.f:c.s?"smoke":"";
   /* 床と煙が重なるマスは、床の絵をはっきり出し、残りターンを2段に分けて表示する */
@@ -1858,7 +1868,7 @@ const num=(v,max=99)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
 const STS=["down","poison","curse","shock","up","seal","weak","guard","light","slow","thorn","regen","awake","guts"];
 const snap=p=>({awUsed:p.awUsed,ult:p.ult,hp:p.hp,sp:p.sp,max:p.max,pos:p.pos,root:p.root,moved:p.moved,st:p.st,cell:p.cell});
 function apply(p,o){Object.assign(p,{awUsed:num(o.awUsed),ult:num(o.ult,10),hp:num(o.hp),sp:num(o.sp),max:num(o.max),pos:num(o.pos,8),root:o.root?1:0,moved:num(o.moved),
- st:(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9),...x.z?{z:1}:{}})),
+ st:(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9),...x.z?{z:x.z==2?2:1}:{}})),
  cell:Array.from({length:9},(_,k)=>{const c=o.cell?.[k]||{},r={};if(F[c.f]){r.f=c.f;r.d=num(c.d,9);r.fo=c.fo==null?undefined:c.fo?0:1}if(c.s){r.s=num(c.s,9);r.so=c.so<0?-1:c.so?0:1}return r})})}
 const validLoad=l=>({name:cleanName(l.name),ult:A[l.ult]?.ult?l.ult:"ult",look:cleanLook(l.look),w:W[l.w]?l.w:"sword",atk:(l.atk||[]).filter(k=>A[k]&&!A[k].own).slice(0,4),set:(l.set||[]).filter(k=>F[k]).slice(0,5)});
 async function roomId(pw){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("bb:"+pw));return[...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,"0")).join("")}
@@ -1916,7 +1926,7 @@ const netAttack=async function(i,plan,id){const a=P[i],t=P[1-i];t.pos=4;closeInf
    await sleep(hit||m==N-1?700:220);el.forEach(e=>e.classList.remove("hit"))}
   draw()}
  attacking=false;};
-attack=(i,plan,id)=>MODE=="net"?netAttack(i,plan,id):cpuAttack(i,plan,id);
+attack=async(i,plan,id)=>{await(MODE=="net"?netAttack:cpuAttack)(i,plan,id);if(id==run&&P[1-i].st.some(x=>x.z==2)){gutsEnd(P[1-i]);draw()}};
 start=async function(){stop();rtLeave();onStamp=onFoeStamp=null;const id=++run;await loadout();if(id!=run)return;
  if(MODE=="raid")return raidPlay();if(MODE=="net")return netPlay(id);LOOKS[1]=cleanLook({c:1,e:1});dress();return cpuPlay(id)};
 const netPlay=async function(id){
@@ -2126,7 +2136,7 @@ let allyAims={},redraw=null;
 const quiet=fn=>{const d=draw,p=pop,s=se,f=flash;draw=pop=se=flash=()=>{};try{return fn()}finally{draw=d;pop=p;se=s;flash=f}};
 /* 盤面に床を踏ませる処理も、1対1の移動をそのまま使う */
 function stepAs(u,to){return quiet(()=>{const keep=P[1],t=lastMove;P[1]=u;move(1,to);P[1]=keep;lastMove=t})}
-const tickUnit=p=>{p.cell.forEach(c=>{if(c.f&&!--c.d)delete c.f;if(c.s)c.s--});if(p.hp>0&&has(p,"regen"))p.hp=Math.min(p.mhp,p.hp+1);p.st.forEach(s=>s.d--);p.st=p.st.filter(s=>s.d>0);if(!has(p,"poison"))p.max=p.base};
+const tickUnit=p=>{gutsEnd(p);p.cell.forEach(c=>{if(c.f&&!--c.d)delete c.f;if(c.s)c.s--});if(p.hp>0&&has(p,"regen"))p.hp=Math.min(p.mhp,p.hp+1);p.st.forEach(s=>s.d--);p.st=p.st.filter(s=>s.d>0);if(!has(p,"poison"))p.max=p.base};
 const startUnit=p=>{p.sp=Math.min(p.max,p.sp+(turn>1?R_.PSPUP:0));p.pos=4;p.moved=0;p.root=0;wTurn(p,P[1])};
 /* ボス自身の床を、ボスの盤に置く */
 const bossPut=(boss,list)=>{for(const o of list){const c=boss.cell[o.k];if(!c.f&&F[o.f]){c.f=o.f;c.d=F[o.f].d;c.fo=1}}};
@@ -2243,7 +2253,7 @@ async function volley(r,bossAfter){const id=tk,b=P[1],who=s=>s==me.seat?"あな�
   await sleep(e.hit||e.miss?800:250);ouch={};clear()}
  apply25(b,bossAfter);draw()}
 const snapB=b=>({sp:b.sp,ult:b.ult,hp:b.hp,mhp:b.mhp,pos:b.pos,st:b.st,root:b.root,cell:b.cell});
-function apply25(b,o){b.sp=num(o.sp,99);b.ult=num(o.ult,10);b.hp=num(o.hp);b.mhp=num(o.mhp)||1;b.pos=num(o.pos,24);b.root=o.root?1:0;b.st=(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9),...x.z?{z:1}:{}}));
+function apply25(b,o){b.sp=num(o.sp,99);b.ult=num(o.ult,10);b.hp=num(o.hp);b.mhp=num(o.mhp)||1;b.pos=num(o.pos,24);b.root=o.root?1:0;b.st=(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9),...x.z?{z:x.z==2?2:1}:{}}));
  if(o.cell)b.cell=Array.from({length:25},(_,k)=>{const c=o.cell?.[k]||{},r={};if(F[c.f]){r.f=c.f;r.d=num(c.d,9);r.fo=c.fo?1:0}if(c.s){r.s=num(c.s,9);r.so=c.so<0?-1:c.so?0:1}return r})}
 
 /* ---------- 画面の切りかえ ---------- */
@@ -2521,17 +2531,17 @@ a("hpiron",{hc:1,sup:many("guard",2,2)});a("hpthorn",{hc:1,sup:many("thorn",2,2)
 a("heal",{c:3});
 /* 必殺技 */
 a("ult9",{p:3});a("ult3",{p:2});a("ult8",{p:4});a("uglove",{steps:3,need:3});a("usci",{p:5});a("ufire",{p:4});a("uham",{p:6});a("uclock",{p:4});
-a("ult4",{sup:a=>{a.hp=Math.min(a.mhp,a.hp+4);a.st=[]}});a("ult12",{sup:(a,t)=>{hurt(t,2);a.hp=Math.min(a.mhp,a.hp+1)}});a("uice",{sup:(a,t)=>{hurt(t,1);t.sp=Math.max(0,t.sp-3);give(t,"slow",2)}});
+a("ult4",{sup:a=>{a.hp=Math.min(a.mhp,a.hp+4);a.st=[]}});a("ult12",{sup:(a,t)=>{hurt(t,2);a.hp=Math.min(a.mhp,a.hp+1)}});;
 a("ult6",{sup:(a,t)=>{t.st=[];give(t,"seal",2);give(t,"poison",2);give(t,"weak",2);hurt(t,1)}});a("ult10",{sup:a=>{a.hp=Math.min(a.mhp,a.hp+3);give(a,"thorn",2);give(a,"guard",2);give(a,"guard",2)}});
 /* 武器 */
 w("yoyo",{miss:a=>{if(once(a,"w1"))gain(a,1)}});w("sword",{add:(a,t)=>has(t,"shock")?1:0});w("clock",{start:8});w("gun",{hit:(a,t)=>t.sp=Math.max(0,t.sp-2)});w("broom",{hit:a=>a.sp=Math.min(a.max,a.sp+2)});
-w("scissors",{add:(a,t)=>t.st.some(x=>BUFF.includes(x.k))?2:0});a("uice",{sup:(a,t)=>{t.sp=Math.max(0,t.sp-3);give(t,"slow",2);hurt(t,1)}});w("hammer",{add:(a,t)=>has(t,"guard")?1:0});w("spear",{add:(a,t)=>t.hp>=t.mhp?3:0});
+w("scissors",{add:(a,t)=>t.st.some(x=>BUFF.includes(x.k))?2:0});a("uice",{sup:(a,t)=>{give(t,"slow",2);hurt(t,1)}});w("hammer",{add:(a,t)=>has(t,"guard")?1:0});w("spear",{add:(a,t)=>t.hp>=t.mhp?3:0});
 /* 床 */
 f("heal2",{c:3});f("block",{d:3});f("shock",{c:2});
 /* 説明文を新しい数字に合わせる */
 const T=(o,l)=>{for(const k in l){const[x,y]=l[k],b=o[k].t;o[k].t=b.replace(x,y);if(b==o[k].t)console.error("text",k)}};
 T(A,{hpiron:[/HPを払って.*/,"HPを払って盾を2つ付ける（次に受けるダメージ-2）"],hpthorn:["反撃を1つ","反撃を2つ"],hpcry:["攻撃力+1を1つ付ける","攻撃力UPを2つ付ける"],
- ult3:["雷が3回","威力2の雷が3回"],ult4:["HPを5回復","HPを4回復"],ult6:["上書きする","上書きし、HPも1けずる"],ult10:["HPを2回復","HPを3回復"],ult12:["自分のHPを2回復","自分のHPを1回復"],uglove:["4回なぐる","3回なぐる"],uice:["SPを4うばって","SPを3へらして"]});
+ ult3:["雷が3回","威力2の雷が3回"],ult4:["HPを5回復","HPを4回復"],ult6:["上書きする","上書きし、HPも1けずる"],ult10:["HPを2回復","HPを3回復"],ult12:["自分のHPを2回復","自分のHPを1回復"],uglove:["4回なぐる","3回なぐる"],uice:["1けずり、SPを4うばって「鈍足」","1けずり、「鈍足」"]});
 A.ult4.say="HP+4・状態をリセット";A.ult10.say="HP+3・盾2・反撃";T(F,{charge:["SP+3","SP+2"]});NOW["f:charge"]="SP+2";
 I.block=I.block.replace("%3E2%3C%2Ftext","%3E3%3C%2Ftext").replace(">2</text",">3</text");
 {const h="data:image/svg+xml,";I.uglove=h+encodeURIComponent(decodeURIComponent(I.uglove.slice(h.length)).replace(/<rect x="11.5" y="11.5"[^>]*><text x="21.5" y="28.5"[^>]*>4<\/text>/,""))}
@@ -2546,13 +2556,13 @@ a("hpiron",{hc:2});a("hpclear",{hc:3});a("hpthorn",{hc:2});a("hpguts",{hc:2});a(
 const r=(o,k,p,x,y)=>{const b=o[k][p];o[k][p]=b.replace(x,y);if(b==o[k][p])console.error("text",k)};
 r(A,"kiai","t","SPを4回復","SPを3回復");r(A,"hpfeed","t","SPを3回復","SPを2回復");r(A,"ult5","t","攻撃力+2、盾2","攻撃力+1、盾1");r(ST,"awake",1,"攻撃力+2、盾2（ターンごとに最初の1回のダメージ-2）","攻撃力+1、盾1（ターンごとに最初の1回のダメージ-1）");
 /* 床 */
-Object.assign(F.guts,{c:3,d:2});r(F,"guts","t","自分の床。踏むと根性：攻撃でやられるとき、1回だけHP1で耐える（3ターン）","自分の床。踏んだターンだけ根性：攻撃でやられるとき、1回だけHP1で耐える。ダメージを受けたら消える");
-r(A,"hpguts","t","1回だけHP1で耐える","1回だけHP1で耐える（このターンだけ）");
-r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。付いたターンだけ有効。「こんじょうのゆか」の根性は、ダメージを受けたら消える")}
+Object.assign(F.guts,{c:2,d:2});r(F,"guts","t","自分の床。踏むと根性：攻撃でやられるとき、1回だけHP1で耐える（3ターン）","自分の床。踏んだターンだけ根性：攻撃でやられるとき、1回だけHP1で耐える。ダメージを受けたら消える");
+r(A,"hpguts","t","1回だけHP1で耐える","1回だけHP1で耐える（次の相手の攻撃が終わるまで）");
+r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。技の根性は、次の相手の攻撃が終わるまで。「こんじょうのゆか」の根性は、踏んだターンだけで、ダメージを受けたら消える")}
 
-ownInit();
+ownInit();giftTake();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 19:02-83d55d";let updAt=0;
+const APPV="12/31 19:50-bff2f6";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
