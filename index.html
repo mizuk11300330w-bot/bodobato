@@ -1031,12 +1031,12 @@ function tutorial(){tutSeen=true;document.querySelector("#tut")?.remove();
    [bd("r",{4:EN_,3:img("poison")+FG}),"マスに置く"],
    [bd("r",{4:EN_,3:img("poison")}),"相手がよけて動くと…"],
    [bd("r",{3:EN_+pop("ドクッ！")}),"ワナが発動！"]]
-   ,["置ける数は<b>バッテリー</b>の分だけ（毎ターン3）","同じ床は1つの盤面に3個まで（立ち入り禁止は1個）。中央には置けない","床は踏むか、時間がたつと消える。自分用の床もある","同じマスに置き合うと<b>マウント</b>勝負（50%）"]],
+   ,["置ける数は<b>バッテリー</b>の分だけ（毎ターン3）","同じ床は1つの盤面に3個まで（立ち入り禁止は1個）。中央には置けない","床は踏むか、時間がたつと消える。自分用の床もある","前からある床には<b>上書き</b>できる（相手の盤でも自分の盤でも）","同じターンに同じマスへ置き合うと<b>マウント</b>勝負。1/2の抽選で、勝った方の床だけ残る"]],
   ["② 攻撃をえらぶ","技を<b>3つまで</b>選ぼう。<br>攻撃も移動も<b>SP</b>を使うよ。",[
    [bd("r",{4:EN_})+`<div class="dtool">${img("cross")}${FG}</div>`+sp(5),"技をえらぶ"],
    [bd("r",{4:EN_+FG})+sp(5),"ねらうマスを決める"],
    [bd("r",{4:EN_,1:"✕",3:"✕",5:"✕",7:"✕"})+sp(2),"SPがへる（毎ターン+3）"]]
-   ,["SPは最大10。移動にも使うので<b>残しておく</b>と安全","武器ごとに必殺技と特性がちがう","技の🔍で、当たる範囲と効果を確認できる"]],
+   ,["⚡SPは最大10で、<b>毎ターン3回復</b>。移動にも使うので<b>残しておく</b>と安全","技は<b>⚡SPを使う技</b>と<b>♥HPを払う技</b>の2種類","武器ごとに必殺技と特性がちがう","技の🔍で、当たる範囲と効果を確認できる"]],
   ["③ よけろ！","光ったマスから逃げよう。<br><b>となりをタップ</b>かスワイプ！",[
    [bd("u",{4:ME})+sp(3),"攻撃がくる…"],
    [bd("u",{4:ME},all([1,4,7],"warn"))+sp(3),"⚠ 光った！"],
@@ -1652,7 +1652,9 @@ async function lesson(){
   const tm=document.querySelector("#mid #time");if(tm){tm.id="";tm.textContent="∞"}},120);
  const guard=e=>{if(e.target.closest("#lesson,#info,#mb"))return;if(allow&&e.target.closest(allow))return;e.stopPropagation();e.preventDefault()};
  document.addEventListener("click",guard,true);
- function quit_(){clearInterval(mark);document.removeEventListener("click",guard,true);document.querySelectorAll(".lh").forEach(e=>e.classList.remove("lh"));box.remove();cpuDodge=keep.cpuDodge;sdOn=keep.sdOn;HAP=keep.HAP;dodging=false;if(mode!==null)MODE=mode}
+ /* 練習中はドラッグで置けないようにする（違うマスに置くと進めなくなるため） */
+ const noDrag=e=>{if(e.target.closest("#mid .list img"))e.stopPropagation()};document.addEventListener("pointerdown",noDrag,true);
+ function quit_(){clearInterval(mark);document.removeEventListener("click",guard,true);document.removeEventListener("pointerdown",noDrag,true);document.querySelectorAll(".lh").forEach(e=>e.classList.remove("lh"));box.remove();cpuDodge=keep.cpuDodge;sdOn=keep.sdOn;HAP=keep.HAP;dodging=false;if(mode!==null)MODE=mode}
  const show=(n,text,buttons=[])=>{box.innerHTML=`<div class="lt"><em>${n}</em><p>${text}</p></div><div class="lb_">${buttons.map((b,i)=>`<button data-b="${i}" class="${i?"":"go"}">${b}</button>`).join("")}<button class="lq">やめる</button></div>`;
   box.querySelector(".lq").onclick=()=>{quit_();run++;start()};return new Promise(res=>box.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{se("tap");res(+b.dataset.b)}))};
  const until=async f=>{while(id==run&&!f())await sleep(100);return id==run};
@@ -1663,52 +1665,79 @@ async function lesson(){
  document.body.className="";document.documentElement.classList.remove("sd");mid("");mood="battle";beat=0;turn=1;FIRST=null;EN=3;PW=0;STAT=newStat();
  P=[fighter("sword",["fly","mine","heal","up"],["poison","curse","block","shock","smoke"],"ult"),fighter("sword",["fly","mine","row","up"],["poison","curse","block","shock","smoke"],"ult")];
  LOOKS[1]=cleanLook({c:1,e:1});dress();draw();
- if(!await next("1/7","<b>下があなた、上が相手。</b><br>相手の ♥HP を0にしたら勝ち！","#s0",))return;
- if(!await next("1/7","<b>⚡SP</b>は、技を使うのにも、よけて動くのにも使うよ。","#s0"))return;
+ if(!await next("1/10","<b>下があなた、上が相手。</b><br>相手の ♥HP を0にしたら勝ち！","#s0",))return;
+ if(!await next("1/10","<b>⚡SP</b>は、技を使うのにも、よけて動くのにも使うよ。","#s0"))return;
 
  /* 床をしかける */
  let pr=setting();
- tap("2/7","まずは<b>床のワナ</b>。<br>「ドクドクしいゆか」をタップ",'.list [data-k="poison"]');if(!await until(()=>document.querySelector('.list [data-k="poison"].sel')))return;
- tap("2/7","<b>相手の盤面</b>の光るマスに置こう",'#mid [data-c="1-3"]');if(!await until(()=>P[1].cell[3].f=="poison"))return;
- tap("2/7","置けた！「SETTING FINISH」で決定",'#ok');await pr;if(id!=run)return;draw();
+ tap("2/10","まずは<b>床のワナ</b>。<br>「ドクドクしいゆか」をタップ",'.list [data-k="poison"]');if(!await until(()=>document.querySelector('.list [data-k="poison"].sel')))return;
+ tap("2/10","<b>相手の盤面</b>の光るマスに置こう",'#mid [data-c="1-3"]');if(!await until(()=>P[1].cell[3].f=="poison"))return;
+ tap("2/10","置けた！「SETTING FINISH」で決定",'#ok');await pr;if(id!=run)return;draw();
 
  /* 攻撃を決める */
  pr=planning();
- tap("3/7","次は<b>攻撃</b>。「刀飛ばし」をタップ",'.list [data-k="fly"]');if(!await until(()=>document.querySelector(".pad")))return;
- tap("3/7","ねらう列をえらぶ。<br>光るマスをタップ",'.pad [data-at="4"]');let tapped=false;const once=e=>{if(e.target.closest('.pad [data-at="4"]'))tapped=true};document.addEventListener("click",once,true);
+ tap("3/10","次は<b>攻撃</b>。「刀飛ばし」をタップ",'.list [data-k="fly"]');if(!await until(()=>document.querySelector(".pad")))return;
+ tap("3/10","ねらう列をえらぶ。<br>光るマスをタップ",'.pad [data-at="4"]');let tapped=false;const once=e=>{if(e.target.closest('.pad [data-at="4"]'))tapped=true};document.addEventListener("click",once,true);
  if(!await until(()=>tapped))return;document.removeEventListener("click",once,true);
- tap("3/7","「ここに決定」をタップ",'#aimok');if(!await until(()=>!document.querySelector(".pad")))return;
- tap("3/7","「SETTING FINISH」で攻撃開始！",'#ok');const mine=await pr;if(id!=run)return;want=null;allow=null;
- show("3/7","あなたの攻撃！");draw();await attack(0,mine,id);if(id!=run)return;
- if(!await next("3/7","<b>命中！</b> 相手のHPがへったね。","#s1"))return;
- show("3/7","相手が動くと…");P[1].pos=4;draw();await sleep(600);move(1,3);await sleep(900);if(id!=run)return;
- if(!await next("3/7","<b>ワナをふんだ！</b><br>毒は、動くたびにダメージが入るよ。","#s1"))return;
+ tap("3/10","「ここに決定」をタップ",'#aimok');if(!await until(()=>!document.querySelector(".pad")))return;
+ tap("3/10","「SETTING FINISH」で攻撃開始！",'#ok');const mine=await pr;if(id!=run)return;want=null;allow=null;
+ show("3/10","あなたの攻撃！");draw();await attack(0,mine,id);if(id!=run)return;
+ if(!await next("3/10","<b>命中！</b> 相手のHPがへったね。","#s1"))return;
+ show("3/10","相手が動くと…");P[1].pos=4;draw();await sleep(600);move(1,3);await sleep(900);if(id!=run)return;
+ if(!await next("3/10","<b>ワナをふんだ！</b><br>毒は、動くたびにダメージが入るよ。","#s1"))return;
 
  /* 回避：まずは時間を止めて */
  mid("<h2>回避フェーズ</h2>");P[0].pos=4;P[0].sp=10;draw();
  const warn=c=>c.forEach(k=>$("#g0").children[k].classList.add("warn")),clear=()=>[...$("#g0").children].forEach(e=>e.classList.remove("warn","hit"));
- warn([3,4,5]);se("warn");want="#g0";allow="#g0";dodging=true;show("4/7","<b>黄色いマスが攻撃される！</b><br>となりの白いマスをタップ（スワイプでもOK）");
+ warn([3,4,5]);se("warn");want="#g0";allow="#g0";dodging=true;show("4/10","<b>黄色いマスが攻撃される！</b><br>となりの白いマスをタップ（スワイプでもOK）");
  if(!await until(()=>(P[0].sp=10,![3,4,5].includes(P[0].pos))))return;dodging=false;want=null;se("slash");[3,4,5].forEach(k=>$("#g0").children[k].classList.replace("warn","hit"));await sleep(700);clear();
- if(!await next("4/7","<b>回避成功！</b> 1マス動くとSPが1へるよ。","#s0"))return;
+ if(!await next("4/10","<b>回避成功！</b> 1マス動くとSPが1へるよ。","#s0"))return;
 
  /* 本番の速さ */
- for(;;){if(!await next("5/7","今度は<b>本番の速さ</b>。<br>1マスずつ順番に飛んでくる！",null,"かかってこい"))return;
-  P[0].sp=10;const hp=P[0].hp;draw();allow="#g0";show("5/7","光ったら、となりへ逃げよう");await attack(1,[{k:"fly",at:4}],id);if(id!=run)return;allow=null;
-  if(P[0].hp==hp)break;P[0].hp=hp;draw();if(!await next("5/7","おしい！<b>真ん中の列から横へ</b>逃げれば当たらないよ。",null,"もう一回"))return}
- if(!await next("6/7","当たる<b>直前</b>によけると<b>ジャスト回避</b>。<br>★ゲージが多くたまる！ためしてみよう",null,"ためす"))return;
+ for(;;){if(!await next("5/10","今度は<b>本番の速さ</b>。<br>1マスずつ順番に飛んでくる！",null,"かかってこい"))return;
+  P[0].sp=10;const hp=P[0].hp;draw();allow="#g0";show("5/10","光ったら、となりへ逃げよう");await attack(1,[{k:"fly",at:4}],id);if(id!=run)return;allow=null;
+  if(P[0].hp==hp)break;P[0].hp=hp;draw();if(!await next("5/10","おしい！<b>真ん中の列から横へ</b>逃げれば当たらないよ。",null,"もう一回"))return}
+ if(!await next("6/10","当たる<b>直前</b>によけると<b>ジャスト回避</b>。<br>★ゲージが多くたまる！ためしてみよう",null,"ためす"))return;
  /* ジャスト回避は成功するまで。2回目からは合図を出す */
- for(let t=1;;t++){P[0].sp=10;P[0].st=[];const hp=P[0].hp,j=STAT[0].just;draw();allow="#g0";show("6/7",t>1?"<b>「いま！」</b>が出たら、すぐよける！":"ぎりぎりまで待って…よける！");
-  let cue=0;const w=t>1&&setInterval(()=>{if(!document.querySelector("#g0 .warn"))return;clearInterval(w);cue=setTimeout(()=>{if(id==run&&dodging)show("6/7",'<b style="font-size:26px">いま！</b>')},850)},30);
+ for(let t=1;;t++){P[0].sp=10;P[0].st=[];const hp=P[0].hp,j=STAT[0].just;draw();allow="#g0";show("6/10",t>1?"<b>「いま！」</b>が出たら、すぐよける！":"ぎりぎりまで待って…よける！");
+  let cue=0;const w=t>1&&setInterval(()=>{if(!document.querySelector("#g0 .warn"))return;clearInterval(w);cue=setTimeout(()=>{if(id==run&&dodging)show("6/10",'<b style="font-size:26px">いま！</b>')},850)},30);
   await attack(1,[{k:"row",at:4}],id);clearInterval(w);clearTimeout(cue);if(id!=run)return;allow=null;
   const hit=P[0].hp<hp,ok=!hit&&STAT[0].just>j;P[0].hp=hp;draw();if(ok)break;
-  if(!await next("6/7",hit?"おしい、<b>ちょっとおそい</b>！":"よけられたけど<b>ちょっと早い</b>！",null,"もう一回"))return}
- P[0].ult=ULT;draw();if(!await next("7/7",`すごい、ジャスト回避！ <b>★が満タン</b>になると<br><b>必殺技</b>が使えるようになるよ。`,"#s0"))return;
+  if(!await next("6/10",hit?"おしい、<b>ちょっとおそい</b>！":"よけられたけど<b>ちょっと早い</b>！",null,"もう一回"))return}
+ P[0].ult=ULT;draw();
+ if(!await next("7/10",`すごい、ジャスト回避！ <b>★が満タン</b>になると<br><b>必殺技</b>が使えるようになるよ。`,"#s0"))return;
+
+ /* 2ターン目：⚡の回復 */
+ P[0].sp=3;P[0].ult=0;P[0].pos=4;P[0].st=[];P[1].st=[];P[1].pos=4;P[1].hp=P[1].mhp;P.forEach(p=>p.cell.forEach(c=>{delete c.f;c.s=0}));draw();
+ if(!await next("8/10","技や移動で<b>⚡SP</b>がへってきた。<br>でも大丈夫。次のターンへ進んでみよう","#s0","次のターンへ"))return;
+ turn=2;$("#tn").textContent="TURN 2";show("8/10","ターンのはじめに…");await say("TURN 2",800);if(id!=run)return;P[0].sp+=3;draw();se("heal");flash("⚡+3","count");
+ if(!await next("8/10","<b>⚡が3回復！</b>（3→6）<br>毎ターンのはじめに3ずつもどるよ。最大10まで。","#s0"))return;
+
+ /* 床の上書き：相手の盤・自分の盤。そのあとマウント */
+ P[0].set=["crack","barrier","poison","block","smoke"];place(1,5,"regen",1);place(0,1,"bomb",1);draw();
+ if(!await next("9/10","相手が床を置いていたみたい。<br>相手の盤に<b>回復の床</b>、あなたの盤に<b>爆弾の床</b>！"))return;
+ const board=snapF();pr=setting();
+ tap("9/10","床は<b>相手の床に上書き</b>できるよ。<br>「ひびわれのゆか」をタップ",'.list [data-k="crack"]');if(!await until(()=>document.querySelector('.list [data-k="crack"].sel')))return;
+ tap("9/10","<b>相手の盤</b>の、回復の床の上に置こう",'#mid [data-c="1-5"]');if(!await until(()=>P[1].cell[5].f=="crack"))return;
+ tap("9/10","上書きできた！ <b>自分の盤</b>でもできるよ。<br>「まもりのゆか」をタップ",'.list [data-k="barrier"]');if(!await until(()=>document.querySelector('.list [data-k="barrier"].sel')))return;
+ tap("9/10","<b>自分の盤</b>の、爆弾の床の上に置こう",'#mid [data-c="0-1"]');if(!await until(()=>P[0].cell[1].f=="barrier"))return;
+ tap("9/10","爆弾が消えた！ 「SETTING FINISH」で決定",'#ok');const put=await pr;if(id!=run)return;want=null;allow=null;
+ show("9/10","あっ、相手も<b>同じマス</b>に床を置いてきた！");restF(board);const lost=resolve([put,[[1,5,"barrier"]]],()=>0);draw();await showClash(lost);if(id!=run)return;mid("");draw();
+ if(!await next("9/10","これが<b>マウント</b>！ 同じターンに同じマスへ置くと、<b>1/2の抽選</b>。<br>勝った方の床だけが残るよ。","#s1"))return;
+
+ /* ⚡の技と♥の技 */
+ P[0].atk=["checker","hpx","heal","up"];pr=planning();const picked=n=>()=>document.querySelectorAll("#mid .slot [data-del]").length>=n;
+ tap("10/10","技は2種類。まずは<b>⚡SPを使う技</b>。<br>「市松斬り」（⚡3）をタップ",'.list [data-k="checker"]');if(!await until(picked(1)))return;
+ tap("10/10","次は<b>♥HPを払う技</b>。⚡はへらないよ。<br>「たましいのバツ斬り」（♥1）をタップ",'.list [data-k="hpx"]');if(!await until(picked(2)))return;
+ tap("10/10","「SETTING FINISH」で攻撃！<br>⚡と♥のへり方を見てみよう",'#ok');const two=await pr;if(id!=run)return;want=null;allow=null;draw();
+ if(!await next("10/10",`<b>⚡が3、♥が1</b>へった！<br>♥の技は、⚡が足りない時の切り札だよ。`,"#s0","攻撃！"))return;
+ show("10/10","あなたの攻撃！");await attack(0,two,id);if(id!=run)return;
  mid("<h2>準備OK！</h2>");se("win");want=null;
  const pick=await show("まとめ","<b>① 床をしかける → ② 攻撃を決める → ③ よける</b><br>わからない絵は🔍で説明が見られるよ。",["あそんでみる","くわしい説明を見る"]);
  quit_();run++;start();if(pick==1)setTimeout(tutorial,100)}
 /* 初回の案内 */
 function lessonOffer(){const e=document.createElement("div");e.id="lesson";e.className="offer";
- e.innerHTML=`<div class="lt"><p><b>バトルしながら操作を覚えよう！</b><br>約2分で終わるよ</p></div><div class="lb_"><button class="go">やってみる</button><button class="tskip">スキップ</button></div>`;document.body.append(e);tutSeen=true;
+ e.innerHTML=`<div class="lt"><p><b>バトルしながら操作を覚えよう！</b><br>約3分で終わるよ</p></div><div class="lb_"><button class="go">やってみる</button><button class="tskip">スキップ</button></div>`;document.body.append(e);tutSeen=true;
  e.querySelector(".go").onclick=()=>{se("tap");tutKeep();e.remove();lesson()};e.querySelector(".tskip").onclick=()=>{se("tap");tutKeep();e.remove()}}
 
 /* ===== 置く画面の案内：今やることを一番上に出し、置ける場所を光らせる ===== */
@@ -2424,7 +2453,7 @@ for(const k in D){const b=W[k].td,n=b.replace(...D[k]);if(n==b)console.error("te
 
 ownInit();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/30 16:08-ff63c2";let updAt=0;
+const APPV="12/31 10:54-6ca26d";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
