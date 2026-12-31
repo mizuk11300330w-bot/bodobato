@@ -423,7 +423,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();APP.ask=e;document
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b6/";
+window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b7/";
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
  const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>(x%36).toString(36)).join("");
  /* 1本の線。切れたら、つなぎなおす */
@@ -911,7 +911,7 @@ sup("hpcry","闘志の叫び",2,"HPを払って攻撃力+1を1つ付ける",a=>g
 sup("hpiron","鉄のかくご",2,"HPを払って盾を1つ付ける（次のダメージ-1）",a=>give(a,"guard",2),me=>has(me,"guard")?-1:1,"盾","かくごの盾！");
 sup("hpthorn","いばらの構え",2,"HPを払って反撃を1つ付ける",a=>give(a,"thorn",2),me=>has(me,"thorn")?-1:1,"棘","反撃の構え！");
 sup("hpclear","心頭めっきゃく",4,"HPを払って自分のデバフをすべて消す",a=>{a.st=a.st.filter(x=>BUFF.includes(x.k))},me=>me.st.filter(x=>!BUFF.includes(x.k)).length*1.3-1,"浄","すっきり！");
-sup("hpguts","いのちの炎",1,"HPを払って根性を付ける：やられる攻撃を1回だけHP1で耐える",a=>give(a,"guts",3),me=>has(me,"guts")||me.hp>6?-1:1.6,"炎","根性が燃えた！");
+sup("hpguts","いのちの炎",1,"HPを払って根性を付ける：やられる攻撃を1回だけHP1で耐える",a=>give(a,"guts",1),me=>has(me,"guts")||me.hp>6?-1:1.6,"炎","根性が燃えた！");
 sup("hpgrudge","うらみの念",3,"HPを払って相手に弱気と鈍足を付ける",(a,t)=>{give(t,"down",2);give(t,"slow",2)},(me,foe)=>has(foe,"down")?-1:1.2,"念","相手に弱気と鈍足");}
 /* 状態異常アイコン（枠内に全部収まる形） */
 {const V=(c,b)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="92" height="92" rx="18" fill="${c}" stroke="#1d1b26" stroke-width="8"/>${b}</svg>`);
@@ -1324,7 +1324,7 @@ const ST={down:["弱気","1つにつき、与えるダメージが-1"],poison:["
 // 付与されるバフ・デバフ（持続は付いたターンを含む）
 const GIVES={"f:poison":["poison"],"f:curse":["curse"],"f:shock":["shock"],"f:seal":["seal"],"f:crack":["weak"],"f:barrier":["guard"],"f:light":["light"],"f:down":["down"],"f:power":["up"],"f:slow":["slow"],"f:thorn":["thorn"],"f:regen":["regen"],"f:guts":["guts"],"a:bind":["slow"],"a:breaker":["weak"],"a:doll":["curse"],"a:scare":["down"],"a:hppoison":["poison"],"a:hpseal":["seal"],"a:hpbone":["weak"],"a:hpfist":["shock"],"a:hpcry":["up"],"a:hpiron":["guard"],"a:hpthorn":["thorn"],"a:hpguts":["guts"],"a:hpgrudge":["down","slow"],"a:needle":["poison"],"a:ult5":["awake"],"a:ult6":["seal","poison","weak"],"a:ult10":["guard","thorn"],"a:ult11":["up"],"a:sealer":["seal"],"a:mine":["shock"],"a:guard":["guard"],"a:up":["up"]};
 const NOW={"f:glue":"50%でそのターン中は移動できない","f:bomb":"ダメージ2","f:heal2":"HP+2","f:suck":"SP-2","f:charge":"SP+3","f:clean":"自分のデバフを全部消す","f:spark":"必殺ゲージ+3","f:erase":"自分のバフを全部消す","f:leak":"必殺ゲージ-3","f:block":"進入できない","f:smoke":"下の床を隠す","a:heal":"HP+2"};
-const DUR={poison:2,curse:4,shock:2,seal:2,weak:2,guard:2,light:1,up:2,down:2,slow:2,thorn:2,regen:2,awake:2,guts:3};
+const DUR={poison:2,curse:4,shock:2,seal:2,weak:2,guard:2,light:1,up:2,down:2,slow:2,thorn:2,regen:2,awake:2,guts:1};
 const BUFF=["guts","up","guard","light","thorn","regen","awake"];
 const stIcon=k=>k=="par"?"par":k=="guard"?"guard2":SI[k]||k;
 const kind=k=>BUFF.includes(k)?"バフ":"デバフ",span=k=>k=="seal"?"次の攻撃計画の1回":DUR[k]+"ターン";
@@ -2547,11 +2547,12 @@ const r=(o,k,p,x,y)=>{const b=o[k][p];o[k][p]=b.replace(x,y);if(b==o[k][p])conso
 r(A,"kiai","t","SPを4回復","SPを3回復");r(A,"hpfeed","t","SPを3回復","SPを2回復");r(A,"ult5","t","攻撃力+2、盾2","攻撃力+1、盾1");r(ST,"awake",1,"攻撃力+2、盾2（ターンごとに最初の1回のダメージ-2）","攻撃力+1、盾1（ターンごとに最初の1回のダメージ-1）");
 /* 床 */
 Object.assign(F.guts,{c:3,d:2});r(F,"guts","t","自分の床。踏むと根性：攻撃でやられるとき、1回だけHP1で耐える（3ターン）","自分の床。踏んだターンだけ根性：攻撃でやられるとき、1回だけHP1で耐える。ダメージを受けたら消える");
-r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。「こんじょうのゆか」の根性は、踏んだターンだけで、ダメージを受けたら消える")}
+r(A,"hpguts","t","1回だけHP1で耐える","1回だけHP1で耐える（このターンだけ）");
+r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。付いたターンだけ有効。「こんじょうのゆか」の根性は、ダメージを受けたら消える")}
 
 ownInit();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 18:36-b5084a";let updAt=0;
+const APPV="12/31 19:02-83d55d";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
