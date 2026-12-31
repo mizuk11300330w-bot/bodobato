@@ -423,7 +423,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();APP.ask=e;document
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b5/";
+window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b6/";
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
  const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>(x%36).toString(36)).join("");
  /* 1本の線。切れたら、つなぎなおす */
@@ -707,7 +707,7 @@ curseout:{n:"呪い解放",c:2,p:2,aim:1,t:"2×2を攻撃。相手の呪い1つ�
 steal:{n:"どろぼう手",c:3,p:2,steps:1,need:1,t:"相手がいる縦3マスを一斉に攻撃。当たると相手のバフをうばう",x:()=>[1,4,7],stage:(m,at,i,pos)=>colOf(pos)},
 needle:{n:"毒ばり",c:2,p:1,aim:1,t:"2×2を攻撃。当たると毒を付与",x:k=>A.boom.x(k)}});
 // 命中後の追加効果。loot=命中前に相手が持っていたバフ、th=反撃を受けるか
-const lootOf=t=>t.st.filter(x=>BUFF.includes(x.k)&&x.k!="thorn"&&x.k!="guard").map(x=>x.k);
+const lootOf=t=>t.st.filter(x=>!x.z&&BUFF.includes(x.k)&&x.k!="thorn"&&x.k!="guard").map(x=>x.k);
 function afterHit(q,a,t,loot,th){if(q.k=="burst")a.st=a.st.filter(x=>!BUFF.includes(x.k));
  if(q.k=="curseout"&&has(t,"curse")){t.st=t.st.filter(x=>x.k!="curse");flash("呪い解放！")}
  if(q.k=="steal"&&loot.length){loot.forEach(k=>give(a,k,DUR[k]));flash("バフをうばった！")}
@@ -715,7 +715,7 @@ function afterHit(q,a,t,loot,th){if(q.k=="burst")a.st=a.st.filter(x=>!BUFF.inclu
  if(q.k=="hpvamp"){a.hp=Math.min(a.mhp,a.hp+2);se("heal");flash("HPを吸収！")}
  if(q.k=="hpfeed"){a.sp=Math.min(a.max,a.sp+2);flash("SP+2！")}
  if(q.k=="spcut"){t.sp=Math.max(0,t.sp-3);flash("SP-3！")}
- if(th&&t.hp>0){a.hp=Math.max(0,a.hp-th);flash("反撃！ -"+th)}}
+ if(th&&t.hp>0){a.hp=Math.max(0,a.hp-th);nick(a);flash("反撃！ -"+th)}}
 const ONHIT={needle:"poison",sealer:"seal",bind:"slow",breaker:"weak",scare:"down",doll:"curse",hppoison:"poison",hpseal:"seal",hpbone:"weak",hpfist:"shock"};
 function onDefend(q,t){if(q.k=="steal")t.st=t.st.filter(x=>x.k=="thorn"||!BUFF.includes(x.k));
  const o=ONHIT[q.k];if(o&&!(o=="curse"&&has(t,"curse")>=2))give(t,o,o=="curse"?DUR.curse:2);t.st=t.st.filter(x=>x.k!="thorn")}
@@ -992,6 +992,9 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"1231-4",d:"12/31",h:"床のバランスを調整",s:[
+ {t:"床のバッテリー",rows:[["毎ターン使える数","3","4","up"]]},
+ {t:"こんじょうのゆか",rows:[["使うバッテリー","2","3","down"],["根性がつく長さ","3ターン","踏んだターンだけ","down"]],l:["ダメージを受けたら、根性は消えます","床は2ターン残ります（前と同じ）"]}]},
 {id:"1231-3",d:"12/31",h:"フレンドと通知を追加",s:[
  {t:"フレンド",l:["「オンライン」の画面で、オンラインの人の「＋フレンド」か、10文字のコードで申請できます","相手が承認すると、フレンドになります","フレンドが今いるか、いつまでいたかが分かります"]},
  {t:"スマホに通知",l:["ONにすると、ゲームを閉じていても、フレンドがオンラインになった時に通知が届きます","「オンライン」の画面の「スマホに通知」でONにできます。フレンドごとのON/OFFは🔔で切りかえ"],n:"iPhoneは、ホーム画面に置いたアプリ版で開いた時だけONにできます"}]},
@@ -1053,7 +1056,7 @@ function tutorial(){tutSeen=true;document.querySelector("#tut")?.remove();
    [bd("r",{4:EN_,3:img("poison")+FG}),"マスに置く"],
    [bd("r",{4:EN_,3:img("poison")}),"相手がよけて動くと…"],
    [bd("r",{3:EN_+pop("ドクッ！")}),"ワナが発動！"]]
-   ,["置ける数は<b>バッテリー</b>の分だけ（毎ターン3）","同じ床は1つの盤面に3個まで（立ち入り禁止は1個）。中央には置けない","床は踏むか、時間がたつと消える。自分用の床もある","前からある床には<b>上書き</b>できる（相手の盤でも自分の盤でも）","同じターンに同じマスへ置き合うと<b>マウント</b>勝負。1/2の抽選で、勝った方の床だけ残る"]],
+   ,["置ける数は<b>バッテリー</b>の分だけ（毎ターン4）","同じ床は1つの盤面に3個まで（立ち入り禁止は1個）。中央には置けない","床は踏むか、時間がたつと消える。自分用の床もある","前からある床には<b>上書き</b>できる（相手の盤でも自分の盤でも）","同じターンに同じマスへ置き合うと<b>マウント</b>勝負。1/2の抽選で、勝った方の床だけ残る"]],
   ["② 攻撃をえらぶ","技を<b>3つまで</b>選ぼう。<br>攻撃も移動も<b>SP</b>を使うよ。",[
    [bd("r",{4:EN_})+`<div class="dtool">${img("cross")}${FG}</div>`+sp(5),"技をえらぶ"],
    [bd("r",{4:EN_+FG})+sp(5),"ねらうマスを決める"],
@@ -1233,7 +1236,8 @@ const shield=p=>has(p,"guard")+(p.awUsed===turn?0:aw(p));
 /* 身軽と鈍足以外は重ねがけできる。3枠が埋まったら：一番右のバフを上書き。バフはデバフを上書きできない */
 const SINGLE=["light","slow","awake","guts"];
 // 攻撃のダメージを受ける。根性があれば、やられる攻撃を1回だけHP1で耐える
-function hurt(t,d){if(d>=t.hp&&t.hp>0&&has(t,"guts")){t.st=t.st.filter(x=>x.k!="guts");t.hp=1;flash("根性でHP1！")}else t.hp=Math.max(0,t.hp-d)}
+const gutsF=p=>{if(p.st.some(x=>x.k=="guts"&&!x.z))return;give(p,"guts",1);const g=p.st.find(x=>x.k=="guts");if(g)g.z=1},nick=p=>{p.st=p.st.filter(x=>!x.z)};
+function hurt(t,d){if(d>=t.hp&&t.hp>0&&has(t,"guts")){t.st=t.st.filter(x=>x.k!="guts");t.hp=1;flash("根性でHP1！")}else{t.hp=Math.max(0,t.hp-d);if(d>0)nick(t)}}
 const conf=p=>{const n=has(p,"shock");return n?.15+.15*n:0};
 function give(p,k,d){if(SINGLE.includes(k))p.st=p.st.filter(s=>s.k!=k);const e={k,d};
  if(p.st.length<3)p.st.push(e);else{let i=p.st.map(s=>BUFF.includes(s.k)).lastIndexOf(true);
@@ -1369,7 +1373,7 @@ function showInfo(key){const h=key=="l:ev"?evList():infoHTML(key);if(!h)return;c
  for(const n of["pointerup","pointercancel"])addEventListener(n,()=>clearTimeout(hold),true);
  addEventListener("contextmenu",e=>{if(e.target.tagName!="INPUT")e.preventDefault()});
  addEventListener("click",e=>{if(Date.now()-fsAt<400){e.stopPropagation();e.preventDefault();return}if(held){held=false;e.stopPropagation();e.preventDefault();return}const box=e.target.closest("#info");if(box&&(e.target==box||e.target.closest(".go,.ix"))){e.stopPropagation();e.preventDefault();closeInfo();return}const el=e.target.closest("[data-info]");if(el){e.stopPropagation();e.preventDefault();openInfo(el,el.dataset.info)}},true)}
-let FIRST=null,ULT=10,EN=3,PW=0,HAP=0,STAT,lastMove=0;
+let FIRST=null,ULT=10,EN=4,PW=0,HAP=0,STAT,lastMove=0;
 const newStat=()=>[0,1].map(()=>({dmg:0,dodge:0,just:0,mount:0}));STAT=newStat();
 const gain=(p,n)=>p.ult=Math.min(ULT,(p.ult||0)+n);
 // ハプニング。s=妨害度スコア（2人のHP・SP・状態・床がどれだけ動くかを測った値）。lv 1=弱 2=中 3=強
@@ -1411,7 +1415,7 @@ for(const [k,v] of Object.entries({"battery":1.6,"low":1.6,"power":2,"rain":1.8,
 const EVLV=["無","弱","中","強"];
 const evOf=k=>EV[k].s<SCORE_CUT[0]?1:EV[k].s<SCORE_CUT[1]?2:3;
 // 弱＝弱だけ、中＝弱と中、強＝中と強を毎ターン2つ
-async function happen(lv,rnd=Math.random,Q=P){EN=3;PW=0;if(!lv)return;
+async function happen(lv,rnd=Math.random,Q=P){EN=4;PW=0;if(!lv)return;
  const pool=Object.keys(EV).filter(k=>{const l=evOf(k);return lv==3?l>1:l<=lv}),ks=shuffle(pool,rnd).slice(0,lv==3?2:1);
  for(const k of ks){EV[k].go(Q,rnd);draw();se("coin");await say(`ハプニング！<br>${EV[k].n}<small>${EV[k].t}</small>`,2000)}}
 function statHTML(){const rows=[["与えたダメージ","dmg"],["回避","dodge"],["ジャスト回避","just"],["マウント","mount"]];
@@ -1560,11 +1564,11 @@ const STEP={slow:"どろ〜",thorn:"トゲッ！",regen:"もりっ！",poison:"�
 function move(i,to){const p=P[i];if(p.hp<=0)return;const free=has(p,"light")||!!W[p.w].free&&turn%2==0&&!p.moved;const cost=free?0:has(p,"slow")?2:1;if(to<0||p.cell[to].f=="block")return;
  if(p.sp<cost){if(!i)pop(i,p.pos,"SP不足！");return}
  if(p.root){pop(i,p.pos,"動けない！");return}
- p.pos=to;if(!i)lastMove=Date.now();p.moved++;p.sp-=cost;se("move");const ps=has(p,"poison");if(ps){p.hp=Math.max(0,p.hp-ps);se("hit");pop(i,p.pos,"-"+ps)}
+ p.pos=to;if(!i)lastMove=Date.now();p.moved++;p.sp-=cost;se("move");const ps=has(p,"poison");if(ps){p.hp=Math.max(0,p.hp-ps);nick(p);se("hit");pop(i,p.pos,"-"+ps)}
  
  const c=p.cell[to],f=c.f;if(f=="seal")give(p,"seal",2);if(f=="crack")give(p,"weak",2);
- if(f=="bomb"){p.hp=Math.max(0,p.hp-2);se("hit")}const glued=f=="glue"&&Math.random()<.5;if(glued)p.root=1;if(f=="heal2")p.hp=Math.min(p.mhp,p.hp+2);
- if(f=="barrier")give(p,"guard",2);if(f=="light")give(p,"light",1);if(f=="poison")give(p,"poison",2);if(f=="curse")give(p,"curse",4);if(f=="shock")give(p,"shock",2);if(f=="suck")p.sp=Math.max(0,p.sp-2);if(f=="down")give(p,"down",2);if(f=="guts")give(p,"guts",3);if(f=="clean")p.st=p.st.filter(x=>BUFF.includes(x.k));if(f=="erase")p.st=p.st.filter(x=>!BUFF.includes(x.k));if(f=="spark")gain(p,3);if(f=="leak")p.ult=Math.max(0,(p.ult||0)-3);if(f=="charge")p.sp=Math.min(p.max,p.sp+2);if(f=="power"&&has(p,"up")<3)give(p,"up",2);if(f=="slow"||f=="thorn"||f=="regen")give(p,f,2);const fog=c.s;if(fog){delete c.s;delete c.so}if(f&&f!="block"){delete c.f;delete c.d}draw();if(f&&STEP[f])pop(i,p.pos,f=="glue"&&!glued?"すり抜けた！":STEP[f]);else if(fog)pop(i,p.pos,"煙が晴れた")}
+ if(f=="bomb"){p.hp=Math.max(0,p.hp-2);nick(p);se("hit")}const glued=f=="glue"&&Math.random()<.5;if(glued)p.root=1;if(f=="heal2")p.hp=Math.min(p.mhp,p.hp+2);
+ if(f=="barrier")give(p,"guard",2);if(f=="light")give(p,"light",1);if(f=="poison")give(p,"poison",2);if(f=="curse")give(p,"curse",4);if(f=="shock")give(p,"shock",2);if(f=="suck")p.sp=Math.max(0,p.sp-2);if(f=="down")give(p,"down",2);if(f=="guts")gutsF(p);if(f=="clean")p.st=p.st.filter(x=>BUFF.includes(x.k));if(f=="erase")p.st=p.st.filter(x=>!BUFF.includes(x.k));if(f=="spark")gain(p,3);if(f=="leak")p.ult=Math.max(0,(p.ult||0)-3);if(f=="charge")p.sp=Math.min(p.max,p.sp+2);if(f=="power"&&has(p,"up")<3)give(p,"up",2);if(f=="slow"||f=="thorn"||f=="regen")give(p,f,2);const fog=c.s;if(fog){delete c.s;delete c.so}if(f&&f!="block"){delete c.f;delete c.d}draw();if(f&&STEP[f])pop(i,p.pos,f=="glue"&&!glued?"すり抜けた！":STEP[f]);else if(fog)pop(i,p.pos,"煙が晴れた")}
 // 大きな演出：企画書の角ばった英字を図形で描き、画面幅に合わせて縮める（見切れない）
 const GL=(()=>{const L=[0,0,3.2,10],Rt=[6.8,0,3.2,10],T=[0,0,10,2.4],M=[0,3.9,10,2.4],B=[0,7.6,10,2.4];
  return{F:[L,T,[0,3.9,8.5,2.4]],I:[[0,0,3.4,10]],E:[L,T,[0,3.9,8.5,2.4],B],L:[L,[0,7.6,9,2.4]],D:[L,[0,0,8.5,2.4],[0,7.6,8.5,2.4],[6.8,1.2,3.2,7.6]],
@@ -1684,7 +1688,7 @@ async function lesson(){
  const next=async(n,text,sel=null,label="次へ")=>{want=sel;allow=null;await show(n,text,[label]);want=null;return id==run};
 
  /* 準備 */
- document.body.className="";document.documentElement.classList.remove("sd");mid("");mood="battle";beat=0;turn=1;FIRST=null;EN=3;PW=0;STAT=newStat();
+ document.body.className="";document.documentElement.classList.remove("sd");mid("");mood="battle";beat=0;turn=1;FIRST=null;EN=4;PW=0;STAT=newStat();
  P=[fighter("sword",["fly","mine","heal","up"],["poison","curse","block","shock","smoke"],"ult"),fighter("sword",["fly","mine","row","up"],["poison","curse","block","shock","smoke"],"ult")];
  LOOKS[1]=cleanLook({c:1,e:1});dress();draw();
  if(!await next("1/10","<b>下があなた、上が相手。</b><br>相手の ♥HP を0にしたら勝ち！","#s0",))return;
@@ -1854,7 +1858,7 @@ const num=(v,max=99)=>Math.max(0,Math.min(max,Math.floor(+v)||0));
 const STS=["down","poison","curse","shock","up","seal","weak","guard","light","slow","thorn","regen","awake","guts"];
 const snap=p=>({awUsed:p.awUsed,ult:p.ult,hp:p.hp,sp:p.sp,max:p.max,pos:p.pos,root:p.root,moved:p.moved,st:p.st,cell:p.cell});
 function apply(p,o){Object.assign(p,{awUsed:num(o.awUsed),ult:num(o.ult,10),hp:num(o.hp),sp:num(o.sp),max:num(o.max),pos:num(o.pos,8),root:o.root?1:0,moved:num(o.moved),
- st:(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9)})),
+ st:(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9),...x.z?{z:1}:{}})),
  cell:Array.from({length:9},(_,k)=>{const c=o.cell?.[k]||{},r={};if(F[c.f]){r.f=c.f;r.d=num(c.d,9);r.fo=c.fo==null?undefined:c.fo?0:1}if(c.s){r.s=num(c.s,9);r.so=c.so<0?-1:c.so?0:1}return r})})}
 const validLoad=l=>({name:cleanName(l.name),ult:A[l.ult]?.ult?l.ult:"ult",look:cleanLook(l.look),w:W[l.w]?l.w:"sword",atk:(l.atk||[]).filter(k=>A[k]&&!A[k].own).slice(0,4),set:(l.set||[]).filter(k=>F[k]).slice(0,5)});
 async function roomId(pw){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("bb:"+pw));return[...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,"0")).join("")}
@@ -2239,7 +2243,7 @@ async function volley(r,bossAfter){const id=tk,b=P[1],who=s=>s==me.seat?"あな�
   await sleep(e.hit||e.miss?800:250);ouch={};clear()}
  apply25(b,bossAfter);draw()}
 const snapB=b=>({sp:b.sp,ult:b.ult,hp:b.hp,mhp:b.mhp,pos:b.pos,st:b.st,root:b.root,cell:b.cell});
-function apply25(b,o){b.sp=num(o.sp,99);b.ult=num(o.ult,10);b.hp=num(o.hp);b.mhp=num(o.mhp)||1;b.pos=num(o.pos,24);b.root=o.root?1:0;b.st=(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9)}));
+function apply25(b,o){b.sp=num(o.sp,99);b.ult=num(o.ult,10);b.hp=num(o.hp);b.mhp=num(o.mhp)||1;b.pos=num(o.pos,24);b.root=o.root?1:0;b.st=(o.st||[]).slice(0,3).filter(x=>STS.includes(x.k)).map(x=>({k:x.k,d:num(x.d,9),...x.z?{z:1}:{}}));
  if(o.cell)b.cell=Array.from({length:25},(_,k)=>{const c=o.cell?.[k]||{},r={};if(F[c.f]){r.f=c.f;r.d=num(c.d,9);r.fo=c.fo?1:0}if(c.s){r.s=num(c.s,9);r.so=c.so<0?-1:c.so?0:1}return r})}
 
 /* ---------- 画面の切りかえ ---------- */
@@ -2259,7 +2263,7 @@ function result(win){se(win?"win":"lose");mood=null;leaveBoard();open();if(win)c
 /* ---------- 全体の流れ ---------- */
 const main=async function(){tk=++rtk;const id=tk;solo=false;me=null;open();
  players=await lobby();if(id!=tk)return;players.forEach(p=>LOOKS[10+p.seat]=p.look);shut();
- const host=me.seat==0;sdOn=SD;EN=3;PW=0;FIRST=null;turn=1;STAT=newStat();mood="battle";beat=0;
+ const host=me.seat==0;sdOn=SD;EN=4;PW=0;FIRST=null;turn=1;STAT=newStat();mood="battle";beat=0;
  const boss=mkBoss(players.length);P=[unit(me),boss];const units={[me.seat]:P[0]};allyMap={};
  for(const p of players)if(p.seat!=me.seat){allyMap[p.seat]=unit(p);if(host)units[p.seat]=p.cpu?unit(p):allyMap[p.seat]}
  enter();
@@ -2540,11 +2544,14 @@ a("hppoke",{hc:2,p:4});a("hprow",{hc:2,p:3});a("hpx",{hc:2,p:4});a("hppair",{hc:
 a("hpfeed",{hc:2,p:2});a("hpvamp",{hc:3,p:4});a("hpwave",{hc:3});a("hppoison",{hc:3});a("hpburst",{hc:3});a("kiai",{hc:3,say:"SP+3！",sup:a=>{a.sp=Math.min(a.max,a.sp+3)}});
 a("hpiron",{hc:2});a("hpclear",{hc:3});a("hpthorn",{hc:2});a("hpguts",{hc:2});a("hpcry",{hc:3});
 const r=(o,k,p,x,y)=>{const b=o[k][p];o[k][p]=b.replace(x,y);if(b==o[k][p])console.error("text",k)};
-r(A,"kiai","t","SPを4回復","SPを3回復");r(A,"hpfeed","t","SPを3回復","SPを2回復");r(A,"ult5","t","攻撃力+2、盾2","攻撃力+1、盾1");r(ST,"awake",1,"攻撃力+2、盾2（ターンごとに最初の1回のダメージ-2）","攻撃力+1、盾1（ターンごとに最初の1回のダメージ-1）")}
+r(A,"kiai","t","SPを4回復","SPを3回復");r(A,"hpfeed","t","SPを3回復","SPを2回復");r(A,"ult5","t","攻撃力+2、盾2","攻撃力+1、盾1");r(ST,"awake",1,"攻撃力+2、盾2（ターンごとに最初の1回のダメージ-2）","攻撃力+1、盾1（ターンごとに最初の1回のダメージ-1）");
+/* 床 */
+Object.assign(F.guts,{c:3,d:2});r(F,"guts","t","自分の床。踏むと根性：攻撃でやられるとき、1回だけHP1で耐える（3ターン）","自分の床。踏んだターンだけ根性：攻撃でやられるとき、1回だけHP1で耐える。ダメージを受けたら消える");
+r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。「こんじょうのゆか」の根性は、踏んだターンだけで、ダメージを受けたら消える")}
 
 ownInit();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 17:46-24a4af";let updAt=0;
+const APPV="12/31 18:36-b5084a";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
