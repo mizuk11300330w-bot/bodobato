@@ -423,7 +423,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();APP.ask=e;document
 navigator.storage?.persist?.().catch(()=>{});
 if("serviceWorker"in navigator&&isSecureContext)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
-window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b8/";
+window.claude=(()=>{const te=new TextEncoder,td=new TextDecoder,HOSTS=window.TESTMQ||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io:443/mqtt"],ROOT="bodobato-vs/1b9/";
  const str=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
  const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(9)),x=>(x%36).toString(36)).join("");
  /* 1本の線。切れたら、つなぎなおす */
@@ -992,6 +992,12 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"1231-6",d:"12/31",h:"武器の調整とおわびコイン",s:[
+ {t:"🪙 おわび",l:["いつも遊んでくれている人へ、おわびとして <b>10コイン</b>をくばりました"]},
+ {t:"武器の特性",rows:[["まほうステッキ","HP3以下","HP5以下","up"],["めざまし時計","ゲージ8","ゲージ5","down"]],l:["ビニールのヤリ：相手のHPが<b>8以上</b>なら威力+2（前は、満タンなら+3）"]},
+ {t:"必殺技",rows:[["逃げ道ひとつ","威力3","威力2","down"]],l:["まほうの本「呪縛の鎖」：もろい・弱気・封印を付けるだけになりました（毒・HP-1・相手の状態を消す効果はなし）","虫とりあみ「ご用だ！」：相手に<b>混乱</b>、自分に<b>再生</b>を付けます（鈍足・封印・SP-3はなし）"]},
+ {t:"必殺技が見られるように",l:["対戦中に、キャラか武器の🔍を押すと、自分と相手の必殺技が見られます"]},
+ {t:"協力ボス戦",l:["しばらくお休みします"]}]},
 {id:"1231-5",d:"12/31",h:"おわびのコインと調整",s:[
  {t:"🪙 おわび",l:["いつも遊んでくれている人へ、おわびとして <b>10コイン</b>をくばりました"]},
  {t:"根性",rows:[["こんじょうのゆか：バッテリー","3","2","up"],["こんじょうのゆか：置ける数","3個","1個","down"]],l:["技「いのちの炎」の根性は、次の相手の攻撃が終わるまで続きます"]},
@@ -1011,7 +1017,7 @@ const NEWS=[
 {id:"1230-1",d:"12/30",h:"ログインボーナス",s:[{l:["毎日0時に、コインや好きな武器・技・床がもらえます"]}]},
 {id:"1229-1",d:"12/29",h:"ガチャとコイン",s:[{l:["武器・技・床のガチャと、対戦でもらえるコインとスキン","武器・技・床・コインのバランス調整"]}]}];
 /* 配布：id ごとに1回だけ。前から遊んでいる人にだけ配る（はじめての人は受け取りずみにする） */
-const GIFTS=[["1231-5",10]];
+const GIFTS=[["1231-5",10],["1231-6",10]];
 function giftTake(){let g=[];try{const v=JSON.parse(localStorage.getItem("bb-gift"));if(Array.isArray(v))g=v}catch{}
  const left=GIFTS.filter(x=>!g.includes(x[0]));if(!left.length)return;ownLoad();loginLoad();
  const old=OWN.w.length+OWN.a.length+OWN.f.length+OWN.s.length||LOGIN.n;try{localStorage.setItem("bb-gift",JSON.stringify([...g,...left.map(x=>x[0])]))}catch{return}
@@ -1032,7 +1038,7 @@ function openGacha(){gachaSeen=true;document.querySelector("#gac")?.remove();own
  const close=()=>{el.remove();window.homeShow?.();if(!tutSeen&&mood=="menu"&&!freeLeft())lessonOffer()};
  const list=()=>{busy=false;el.innerHTML=`<div class="gbox"><div class="gh"><b>🎰 ガチャ</b><span class="coins">🪙 ${OWN.coin}</span><button class="gx" aria-label="閉じる">✕</button></div>${freeLeft()?`<p class="gfree">はじめての人は<b>無料</b>！　武器1回・技5回・床5回</p>`:""}
  ${Object.entries(GK).map(([k,[n,all]])=>{const t=all().length,h=OWN[k].length,fr=Math.min(OWN.free[k],t-h);return`<div class="gm g${k}"><i class="cap"></i><div><b>${n}ガチャ</b><small>持っている ${h}/${t}</small></div><div class="gbs">${h>=t?`<button disabled>コンプリート！</button>`:fr?`<button class="go" data-g="${k}-1">無料で引く<small>あと${fr}回</small></button>${fr>1?`<button data-g="${k}-${fr}">${fr}回まとめて</button>`:""}`:`<button class="${OWN.coin>=COST?"go":""}" data-g="${k}-1" ${OWN.coin>=COST?"":"disabled"}>${OWN.coin>=COST?"引く":`あと${COST-OWN.coin}コイン`}<small>1回 ${COST}コイン</small></button>`}</div></div>`}).join("")}
- <div class="ginfo"><b>コインのもらい方（勝ち／負け）</b><p>${["よわい","ふつう","つよい","鬼"].map((n,i)=>`${n} ${WINCOIN[i]}／${LOSECOIN[i]}`).join("・")}<br>プレイヤーとの対戦：${NETCOIN}／${NETLOSE}<br>協力ボス戦：${RAIDCOIN}／${RAIDLOSE}（降参すると0）<br>ログインボーナス：1・2日目 20、6日目から 10</p><p>まだ持っていないものだけが、どれも同じ確率で出ます。<br>スキンはガチャではなく、対戦に参加すると1つもらえます（いま ${OWN.s.length}/${SKINS().length}）</p></div>
+ <div class="ginfo"><b>コインのもらい方（勝ち／負け）</b><p>${["よわい","ふつう","つよい","鬼"].map((n,i)=>`${n} ${WINCOIN[i]}／${LOSECOIN[i]}`).join("・")}<br>プレイヤーとの対戦：${NETCOIN}／${NETLOSE}<br>ログインボーナス：1・2日目 20、6日目から 10</p><p>まだ持っていないものだけが、どれも同じ確率で出ます。<br>スキンはガチャではなく、対戦に参加すると1つもらえます（いま ${OWN.s.length}/${SKINS().length}）</p></div>
  <button class="gdone ${deckOK()?"go":""}">${freeLeft()?"あとで引く":"ホームにもどる"}</button></div>`};
  const draw_=async(k,n)=>{if(busy)return;ownLoad();const[nm_,all,src]=GK[k],pool=all().filter(x=>!OWN[k].includes(x)),free=OWN.free[k]>0;n=Math.min(n,pool.length,free?OWN.free[k]:1);if(n<1||!free&&OWN.coin<COST)return list();busy=true;
   const got=some([...pool],n);if(free)OWN.free[k]-=n;else OWN.coin-=COST;OWN[k].push(...got);ownSave();
@@ -1176,7 +1182,7 @@ function loadout(){return new Promise(res=>{document.body.className="plan load";
  const full=deckOK,OK_=k=>OWN[tab=="w"?"w":tab=="set"?"f":"a"].includes(k);
  const slot=(k,extra="",tag="")=>k?`<button class="lo-slot ${cur==k?"cur":""} ${extra}" data-slot="${k}">${img(k)}${tag}</button>`:`<span class="lo-slot empty">＋</span>`;
  const home=()=>{const ok=full(),mini_=k=>img(k);
-  return `<div class="lo-home">${img("title","ttl")}${APP.join?`<div class="invite">友だちからの招待！ 編成を決めたら「友だちの部屋に入る」</div>`:""}${APP.banner()}<div class="modes"><button data-mode="cpu" class="${MODE=="cpu"?"sel":""}">🤖 CPUと対戦</button><button data-mode="net" class="${MODE=="net"?"sel":""}">👥 フレンドと対戦</button><button data-mode="raid" class="${MODE=="raid"?"sel":""}">👹 協力ボス戦</button></div><button class="onl" id="onl"><i></i><span>オンライン</span><span id="onn">${onText()}</span><em>見る</em></button>${loginBtn()}<button class="gbt" id="gbt"><span>🎰 ガチャ</span>${freeLeft()?`<em class="gn">無料 あと${freeLeft()}回</em>`:OWN.coin>=COST?`<em class="gn">引ける！</em>`:""}<b>🪙 ${OWN.coin}</b></button>${MODE!="cpu"?"":`<div class="tab">CPUの強さ</div><div class="list row" style="min-height:0">${["よわい","ふつう","つよい","👹鬼"].map((n,i)=>`<button data-lv="${i}" class="${LV==i?"sel":""}" style="flex:1">${n}</button>`).join("")}</div>${LV==2?'<small class="oni">つよい：こちらの逃げ先とSPを読んで攻撃。相性のいい技と床を持ち込みます</small>':LV==3?'<small class="oni">鬼：つよいの頭脳に加えて、相手のHP+3、SP回復+1</small>':""}`}
+  return `<div class="lo-home">${img("title","ttl")}${APP.join?`<div class="invite">友だちからの招待！ 編成を決めたら「友だちの部屋に入る」</div>`:""}${APP.banner()}<div class="modes"><button data-mode="cpu" class="${MODE=="cpu"?"sel":""}">🤖 CPUと対戦</button><button data-mode="net" class="${MODE=="net"?"sel":""}">👥 フレンドと対戦</button></div><button class="onl" id="onl"><i></i><span>オンライン</span><span id="onn">${onText()}</span><em>見る</em></button>${loginBtn()}<button class="gbt" id="gbt"><span>🎰 ガチャ</span>${freeLeft()?`<em class="gn">無料 あと${freeLeft()}回</em>`:OWN.coin>=COST?`<em class="gn">引ける！</em>`:""}<b>🪙 ${OWN.coin}</b></button>${MODE!="cpu"?"":`<div class="tab">CPUの強さ</div><div class="list row" style="min-height:0">${["よわい","ふつう","つよい","👹鬼"].map((n,i)=>`<button data-lv="${i}" class="${LV==i?"sel":""}" style="flex:1">${n}</button>`).join("")}</div>${LV==2?'<small class="oni">つよい：こちらの逃げ先とSPを読んで攻撃。相性のいい技と床を持ち込みます</small>':LV==3?'<small class="oni">鬼：つよいの頭脳に加えて、相手のHP+3、SP回復+1</small>':""}`}
   <button class="lo-deck" id="edit"><span class="lo-h">いまの編成<em>✏️ 変える</em></span>
    <span class="lo-r"><i>武器</i>${LD.w?mini_(LD.w):"<b>なし</b>"}<i>必殺</i>${LD.w?mini_(W[LD.w].ult):"<b>なし</b>"}</span>
    <span class="lo-r"><i>技</i>${LD.atk.map(mini_).join("")}${LD.atk.length<4?`<b>あと${4-LD.atk.length}</b>`:""}</span>
@@ -1354,8 +1360,9 @@ const atkPlus=p=>W[p.w].pw+has(p,"up")+aw(p)-has(p,"down")+sdUp()+PW;
 const defPlus=p=>has(p,"weak")-shield(p);
 function statTable(){const [me,foe]=P,sk=(a,t)=>A[a.sk].p?calcDmg(a,A[a.sk],t,!W[a.w].ig?shield(t):0):"—";
  const rows=[["HP",p=>`${p.hp}/${p.mhp}`],["SP",p=>`${p.sp}/${p.max}`],["攻撃力の増減",p=>signed(atkPlus(p))],["受けるダメージの増減",p=>signed(defPlus(p))],["必殺技の威力",p=>sk(p,p==me?foe:me)],["必殺ゲージ",p=>`${p.ult||0}/${ULT}`]];
- return`<table class="stt"><tr><th></th><th class="me">自分</th><th class="en">相手</th></tr>${rows.map(([n,f])=>`<tr><td>${n}</td><td>${f(me)}</td><td>${f(foe)}</td></tr>`).join("")}<tr><td>武器</td><td>${W[me.w].n}</td><td>${W[foe.w].n}</td></tr></table><small>攻撃力の増減＝武器・攻撃力UP・弱気・サドンデス・ハプニングの合計。必殺技の威力は、今の相手に1回当てた場合の数値です。</small>`}
+ return`<table class="stt"><tr><th></th><th class="me">自分</th><th class="en">相手</th></tr>${rows.map(([n,f])=>`<tr><td>${n}</td><td>${f(me)}</td><td>${f(foe)}</td></tr>`).join("")}<tr><td>武器</td><td>${W[me.w].n}</td><td>${W[foe.w].n}</td></tr><tr><td>必殺技</td><td>${A[me.sk].n}</td><td>${A[foe.sk].n}</td></tr></table><small>攻撃力の増減＝武器・攻撃力UP・弱気・サドンデス・ハプニングの合計。必殺技の威力は、今の相手に1回当てた場合の数値です。</small>`}
 const stList=p=>p.st.map(x=>stRow(x.k,x.k=="seal"?(x.d<2?"今回の計画で封印":"次の攻撃計画で封印"):x.z==2?"次の相手の攻撃まで":`あと${x.d}ターン`)).join("")||"<small>バフ・デバフはありません</small>";
+const ultRow=(p,i)=>{const a=A[p.sk];return a?`<p class="who ${i?"en":"me"}">${i?"相手":"自分"}の必殺技（★${p.ult||0}/${ULT}）</p><div class="irow" data-info="a:${p.sk}" role="button">${img(p.sk)}<div>${a.n}${a.p?`（威力 ${a.p}${a.steps>1?"×"+a.steps:""}）`:""}<small>${a.t}</small><small style="color:#1d5fbf">🔍 押すと、当たる範囲と効果が見られます</small></div></div>`:""};
 function infoHTML(key){
  if(key[0]=="b"){const i=+key[2];return`<p><b>${i?"相手":"自分"}のフィールド</b></p><div class="big ${i?"r":""}">${P[i].cell.map(c=>{const f=c.f&&!hidden(c,0),x=f?c.f:c.s?"smoke":"";
   /* 床と煙が重なるマスは、床の絵をはっきり出し、残りターンを2段に分けて表示する */
@@ -1365,7 +1372,8 @@ function infoHTML(key){
  if(t=="f"&&F[k]){const f=F[k];return row(k,f.n,f.t)+`<p>コスト ${f.c}　${f.d}ターン　${f.to==1?"相手の床に置く":f.to==0?"自分の床に置く":"どちらの床にも置ける"}${k=="block"?"":"　踏むと消える"}</p>`+gives(key)}
  if(t=="w"&&W[k]){const w=W[k];return row(k,w.n,w.t)+infoHTML("a:"+w.ult)}
  if(t=="s"&&ST[k])return stRow(k)+`<button data-info="l:all">🔍 バフ・デバフ一覧</button>`;
- if(t=="p"&&P){const n=+k,o=1-n,sec=i=>`<p class="who ${i?"en":"me"}">${i?"相手":"自分"}のバフ・デバフ</p>${stList(P[i])}<p class="who ${i?"en":"me"}">${i?"相手":"自分"}の武器</p>${row(P[i].w,W[P[i].w].n,W[P[i].w].t)}`;
+ if(t=="p"&&P&&P[1].cell.length==25){const me=P[0],al=window.raidAllies?.()||[];return`<p class="who me">自分のバフ・デバフ</p>${stList(me)}<p class="who me">自分の武器</p>${row(me.w,W[me.w].n,W[me.w].t)}${ultRow(me,0)}<p class="who en">大魔王のバフ・デバフ</p>${stList(P[1])}${al.map(([s,u])=>`<hr><p class="who me">${s}の武器</p>${row(u.w,W[u.w].n,W[u.w].t)}${ultRow(u,0).replace("自分の必殺技","必殺技")}`).join("")}<button data-info="l:all">🔍 バフ・デバフ一覧</button>`}
+ if(t=="p"&&P){const n=+k,o=1-n,sec=i=>`<p class="who ${i?"en":"me"}">${i?"相手":"自分"}のバフ・デバフ</p>${stList(P[i])}<p class="who ${i?"en":"me"}">${i?"相手":"自分"}の武器</p>${row(P[i].w,W[P[i].w].n,W[P[i].w].t)}${ultRow(P[i],i)}`;
   return`<p><b>ステータス</b></p>${statTable()}${sec(n)}<hr>${sec(o)}<button data-info="l:all">🔍 バフ・デバフ一覧</button>`}
  return""}
 const closeInfo=()=>document.querySelector("#info")?.remove();
@@ -1928,7 +1936,7 @@ const netAttack=async function(i,plan,id){const a=P[i],t=P[1-i];t.pos=4;closeInf
  attacking=false;};
 attack=async(i,plan,id)=>{await(MODE=="net"?netAttack:cpuAttack)(i,plan,id);if(id==run&&P[1-i].st.some(x=>x.z==2)){gutsEnd(P[1-i]);draw()}};
 start=async function(){stop();rtLeave();onStamp=onFoeStamp=null;const id=++run;await loadout();if(id!=run)return;
- if(MODE=="raid")return raidPlay();if(MODE=="net")return netPlay(id);LOOKS[1]=cleanLook({c:1,e:1});dress();return cpuPlay(id)};
+ if(MODE=="raid")MODE="cpu";if(MODE=="net")return netPlay(id);LOOKS[1]=cleanLook({c:1,e:1});dress();return cpuPlay(id)};
 const netPlay=async function(id){
  const {foe,first,ev:hap,sd}=await lobby();sdOn=sd;if(id!=run)return;FNAME=foe.name;document.body.className="";mid("");
  FIRST=first==ME?0:1;LOOKS[1]=foe.look;dress();P=[fighter(LD.w,LD.atk,[...LD.set],LD.ult),fighter(foe.w,foe.atk,foe.set,foe.ult)];STAT=newStat();draw();mood="battle";beat=0;
@@ -2077,6 +2085,7 @@ function lobby(){return new Promise(res=>{let busy=false,roster=[],beat;const id
 const bar=(n,v,len,c1,c2)=>`<div class="row"><span class="lb">${n}${v}</span><div class="seg">${Array.from({length:len},(_,k)=>`<i style="${k<v?"background:"+(k%2?c1:c2):""}"></i>`).join("")}</div></div>`;
 const slots=p=>[0,1,2].map(n=>`<span class="sl" ${p.st[n]?`data-info="s:${p.st[n].k}" role="button" onclick=""`:""}>${p.st[n]?img(p.st[n].k=="guard"?"guard2":SI[p.st[n].k]||p.st[n].k)+`<em>${p.st[n].d}T</em>`:""}</span>`).join("");
 const gauge=p=>`<div class="ult ${p.ult>=ULT?"full":""}">${bar("★",p.ult||0,ULT,"#a04be0","#c98cf5")}${p.ult>=ULT?"<span>必殺OK！</span>":""}</div>`;
+window.raidAllies=()=>players.filter(p=>p.seat!=me.seat&&allyMap[p.seat]&&A[allyMap[p.seat].sk]).map(p=>[nameOf(p.seat),allyMap[p.seat]]);
 const allyPanel=()=>{const l=players.filter(p=>p.seat!=me.seat);return`<div class="pn rallies">${l.map(q=>{const p=allyMap[q.seat];return p?`<div style="--c:${SEAT_C[q.seat]}"><img src="${face(q,p.hp<=0?"hurt":undefined)}" alt=""><p><b>${nameOf(q.seat)}</b><span>♥${p.hp}　⚡${p.sp}${p.st.map(x=>img(x.k=="guard"?"guard2":SI[x.k]||x.k)).join("")}</span><u><i style="width:${100*p.hp/p.mhp}%"></i></u></p></div>`:""}).join("")||"<small>ひとりで挑戦中</small>"}</div>`};
 function hop(m,a){const b=m.parentNode.getBoundingClientRect(),dx=a.x-b.x,dy=a.y-b.y;if(a.width&&b.width&&(Math.abs(dx)>2||Math.abs(dy)>2))m.animate([{translate:`${dx}px ${dy}px`},{translate:`${dx/2}px ${dy/2-46}px`,scale:1.35},{translate:"0 0"}],{duration:520,easing:"ease-out"})}
 let flagArm=0,bossFrom=null;
@@ -2530,22 +2539,22 @@ a("hpiron",{hc:1,sup:many("guard",2,2)});a("hpthorn",{hc:1,sup:many("thorn",2,2)
 /* 応急処置だけは⚡3のまま。⚡2にすると、毎ターン回復しながらHP技を使う編成の勝率が7割をこえる */
 a("heal",{c:3});
 /* 必殺技 */
-a("ult9",{p:3});a("ult3",{p:2});a("ult8",{p:4});a("uglove",{steps:3,need:3});a("usci",{p:5});a("ufire",{p:4});a("uham",{p:6});a("uclock",{p:4});
+a("ult9",{p:2});a("ult3",{p:2});a("ult8",{p:4});a("uglove",{steps:3,need:3});a("usci",{p:5});a("ufire",{p:4});a("uham",{p:6});a("uclock",{p:4});
 a("ult4",{sup:a=>{a.hp=Math.min(a.mhp,a.hp+4);a.st=[]}});a("ult12",{sup:(a,t)=>{hurt(t,2);a.hp=Math.min(a.mhp,a.hp+1)}});;
-a("ult6",{sup:(a,t)=>{t.st=[];give(t,"seal",2);give(t,"poison",2);give(t,"weak",2);hurt(t,1)}});a("ult10",{sup:a=>{a.hp=Math.min(a.mhp,a.hp+3);give(a,"thorn",2);give(a,"guard",2);give(a,"guard",2)}});
+a("ult6",{t:"よけられない。相手に「もろい」「弱気」「封印」を付ける",say:"もろい・弱気・封印！",sup:(a,t)=>{give(t,"weak",2);give(t,"down",2);give(t,"seal",2)}});GIVES["a:ult6"]=["weak","down","seal"];a("unet",{t:"よけられない。相手を「混乱」させて、自分に「再生」を付ける",say:"相手は混乱・自分は再生！",sup:(a,t)=>{give(t,"shock",2);give(a,"regen",2)}});GIVES["a:unet"]=["shock","regen"];a("ult10",{sup:a=>{a.hp=Math.min(a.mhp,a.hp+3);give(a,"thorn",2);give(a,"guard",2);give(a,"guard",2)}});
 /* 武器 */
-w("yoyo",{miss:a=>{if(once(a,"w1"))gain(a,1)}});w("sword",{add:(a,t)=>has(t,"shock")?1:0});w("clock",{start:8});w("gun",{hit:(a,t)=>t.sp=Math.max(0,t.sp-2)});w("broom",{hit:a=>a.sp=Math.min(a.max,a.sp+2)});
-w("scissors",{add:(a,t)=>t.st.some(x=>BUFF.includes(x.k))?2:0});a("uice",{sup:(a,t)=>{give(t,"slow",2);hurt(t,1)}});w("hammer",{add:(a,t)=>has(t,"guard")?1:0});w("spear",{add:(a,t)=>t.hp>=t.mhp?3:0});
+w("yoyo",{miss:a=>{if(once(a,"w1"))gain(a,1)}});w("sword",{add:(a,t)=>has(t,"shock")?1:0});w("clock",{start:5});w("wand",{add:a=>a.hp<=5?2:0});w("gun",{hit:(a,t)=>t.sp=Math.max(0,t.sp-2)});w("broom",{hit:a=>a.sp=Math.min(a.max,a.sp+2)});
+w("scissors",{add:(a,t)=>t.st.some(x=>BUFF.includes(x.k))?2:0});a("uice",{sup:(a,t)=>{give(t,"slow",2);hurt(t,1)}});w("hammer",{add:(a,t)=>has(t,"guard")?1:0});w("spear",{add:(a,t)=>t.hp>=8?2:0});
 /* 床 */
 f("heal2",{c:3});f("block",{d:3});f("shock",{c:2});
 /* 説明文を新しい数字に合わせる */
 const T=(o,l)=>{for(const k in l){const[x,y]=l[k],b=o[k].t;o[k].t=b.replace(x,y);if(b==o[k].t)console.error("text",k)}};
 T(A,{hpiron:[/HPを払って.*/,"HPを払って盾を2つ付ける（次に受けるダメージ-2）"],hpthorn:["反撃を1つ","反撃を2つ"],hpcry:["攻撃力+1を1つ付ける","攻撃力UPを2つ付ける"],
- ult3:["雷が3回","威力2の雷が3回"],ult4:["HPを5回復","HPを4回復"],ult6:["上書きする","上書きし、HPも1けずる"],ult10:["HPを2回復","HPを3回復"],ult12:["自分のHPを2回復","自分のHPを1回復"],uglove:["4回なぐる","3回なぐる"],uice:["1けずり、SPを4うばって「鈍足」","1けずり、「鈍足」"]});
+ ult3:["雷が3回","威力2の雷が3回"],ult4:["HPを5回復","HPを4回復"],ult10:["HPを2回復","HPを3回復"],ult12:["自分のHPを2回復","自分のHPを1回復"],uglove:["4回なぐる","3回なぐる"],uice:["1けずり、SPを4うばって「鈍足」","1けずり、「鈍足」"]});
 A.ult4.say="HP+4・状態をリセット";A.ult10.say="HP+3・盾2・反撃";T(F,{charge:["SP+3","SP+2"]});NOW["f:charge"]="SP+2";
 I.block=I.block.replace("%3E2%3C%2Ftext","%3E3%3C%2Ftext").replace(">2</text",">3</text");
 {const h="data:image/svg+xml,";I.uglove=h+encodeURIComponent(decodeURIComponent(I.uglove.slice(h.length)).replace(/<rect x="11.5" y="11.5"[^>]*><text x="21.5" y="28.5"[^>]*>4<\/text>/,""))}
-const D={sword:["威力+2","威力+1"],yoyo:["必殺ゲージ+2","必殺ゲージ+1"],clock:["6たまって","8たまって"],gun:["SP-1","SP-2"],broom:["SP+1","SP+2"],scissors:["威力+1","威力+2"],hammer:["相手の盾を壊して無視する","相手の盾を無視して壊す。盾がある相手には威力+1"],spear:["威力+2","威力+3"]};
+const D={sword:["威力+2","威力+1"],yoyo:["必殺ゲージ+2","必殺ゲージ+1"],clock:["6たまって","5たまって"],wand:["HPが3以下","HPが5以下"],gun:["SP-1","SP-2"],broom:["SP+1","SP+2"],scissors:["威力+1","威力+2"],hammer:["相手の盾を壊して無視する","相手の盾を無視して壊す。盾がある相手には威力+1"],spear:["HPが満タンなら","HPが8以上なら"]};
 for(const k in D){const b=W[k].td,n=b.replace(...D[k]);if(n==b)console.error("text",k);W[k].t=W[k].t.replace(b,n);W[k].td=TRAIT[k][1]=n}}
 
 /* ===== バランス調整2：♥技は、回復とくり返しても得にならない重さにする ===== */
@@ -2562,13 +2571,13 @@ r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。技�
 
 ownInit();giftTake();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 19:50-bff2f6";let updAt=0;
+const APPV="12/31 20:38-d35667";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
  while(!force&&!idle())await sleep(1500);try{sessionStorage.setItem("bb-upd",v)}catch{}flash("新しい版に切りかえます","count");
  try{for(const k of await caches.keys())if(k!="bsg-font")await caches.delete(k);await fetch("./",{cache:"reload"});(await navigator.serviceWorker?.getRegistration())?.update()}catch{}location.reload()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});setInterval(()=>{if(!document.hidden)checkUpdate()},300000);setTimeout(checkUpdate,1200);
-if(APP.join)MODE=APP.join.kind=="r"?"raid":"net";
+if(APP.join?.kind=="r"){APP.join=null;setTimeout(()=>flash("協力ボス戦はお休み中です","count"),900)}if(APP.join)MODE="net";
 start();
 </script></body></html>
