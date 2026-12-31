@@ -389,7 +389,7 @@ body.plan.raidg #g1,.raidg body.plan #g1{display:none}
 @media(max-height:560px){.raidg #mid .sum{display:none}}
 #olb{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:60;font-size:12px;font-weight:900;padding:7px 10px;border-radius:99px;background:#fff;color:#241a19;border:2px solid #241a19}
 #olp{position:fixed;left:8px;right:8px;top:calc(48px + env(safe-area-inset-top,0px));max-width:420px;max-height:70vh;overflow:auto;margin:auto;z-index:70;background:#fff;color:#241a19;border:3px solid #241a19;border-radius:14px;padding:10px}
-.olr img{width:46px;height:42px;object-fit:contain;flex:none}.olr>div{flex:1;min-width:0}.olme{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;background:#f1f3f8;border-radius:10px;padding:8px;margin:8px 0;text-align:left}.olme small{width:100%;color:#555;line-height:1.5}#olp button.sel{background:var(--or);color:#fff;outline:none}#olp p{font:700 13px/1.6 sans-serif;padding:8px 2px}.olh,.olr{display:flex;justify-content:space-between;align-items:center;gap:8px}.olr{border-top:1px solid #ddd;padding:8px 0}.olr b,.olr small{display:block;text-align:left}.olr button,.olh button{font-size:13px;padding:8px 12px;margin:0}
+.olr img{width:46px;height:42px;object-fit:contain;flex:none}.olr>div{flex:1;min-width:0}.olme{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;background:#f1f3f8;border-radius:10px;padding:8px;margin:8px 0;text-align:left}.olme small{width:100%;color:#555;line-height:1.5}#olp button.sel{background:var(--or);color:#fff;outline:none}#olp p{font:700 13px/1.6 sans-serif;padding:8px 2px}.olt{font-weight:400;font-size:15px;margin:10px 0 2px;text-align:left}#olp .olb1{padding:8px 9px}.olc code{font:800 16px/1 ui-monospace,monospace;letter-spacing:1px;user-select:all;-webkit-user-select:all}.olc code{margin-right:auto}.olc input{flex:1 1 55%;min-width:0;font:700 16px sans-serif;padding:8px;border:2px solid #b9c4d6;border-radius:8px;text-transform:uppercase}.olto{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));z-index:90;width:max-content;max-width:94vw;background:#17324d;color:#fff;border:3px solid #fff;border-radius:30px;padding:9px 16px;font-size:14px;box-shadow:0 4px 12px #0006;margin:0}.olh,.olr{display:flex;justify-content:space-between;align-items:center;gap:8px}.olr{border-top:1px solid #ddd;padding:8px 0}.olr b,.olr small{display:block;text-align:left}.olr button,.olh button{font-size:13px;padding:8px 12px;margin:0}
 #oli{position:fixed;inset:0;z-index:80;background:#0008;display:grid;place-items:center;padding:16px}#oli>div{background:#fff;color:#241a19;border:3px solid #241a19;border-radius:14px;padding:16px;max-width:320px;text-align:center;font-weight:900}#oli button{margin:4px}
 #olw{position:fixed;left:8px;right:8px;top:calc(4px + env(safe-area-inset-top,0px));z-index:65;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#241a19;color:#fff;border-radius:10px;padding:5px 10px;font-size:12px}#olw button{font-size:12px;padding:5px 10px;margin:0}
 html.olwatch #app{padding-top:calc(46px + env(safe-area-inset-top,0px))}html.olwatch :is(#flag,#mb,#tn,#stb,#stp){display:none}
@@ -625,7 +625,7 @@ I.title="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwME
 /* 見た目の種類：ここに足すと、選ぶ画面にも出る */
 
 /* 保存データの控え。武器・技・床・スキン・コイン・編成・見た目・名前。更新では消さない。こわれていたら控えから戻す */
-const SAVES=["bb-own","bb-deck","bb-look","bb-name","bb-login","bb-news"],saveOK=(k,v)=>{if(typeof v!="string")return false;if(k=="bb-name"||k=="bb-news")return true;try{const o=JSON.parse(v);return!!o&&typeof o=="object"&&(k!="bb-own"||[o.w,o.a,o.f,o.s].every(Array.isArray))}catch{return false}};
+const SAVES=["bb-own","bb-deck","bb-look","bb-name","bb-login","bb-news","bb-fid"],saveOK=(k,v)=>{if(typeof v!="string")return false;if(k=="bb-name"||k=="bb-news")return true;try{const o=JSON.parse(v);return!!o&&typeof o=="object"&&(k!="bb-own"||[o.w,o.a,o.f,o.s].every(Array.isArray))}catch{return false}};
 function saveCopy(){try{for(const k of SAVES){const v=localStorage.getItem(k);if(saveOK(k,v))localStorage.setItem(k+"-copy",v)}}catch{}}
 try{for(const k of SAVES)if(!saveOK(k,localStorage.getItem(k))){const c=localStorage.getItem(k+"-copy");if(saveOK(k,c))localStorage.setItem(k,c)}}catch{}
 addEventListener("pagehide",saveCopy);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveCopy()});
@@ -992,6 +992,9 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"1231-3",d:"12/31",h:"フレンドと通知を追加",s:[
+ {t:"フレンド",l:["「オンライン」の画面で、オンラインの人の「＋フレンド」か、10文字のコードで申請できます","相手が承認すると、フレンドになります","フレンドが今いるか、いつまでいたかが分かります"]},
+ {t:"スマホに通知",l:["ONにすると、ゲームを閉じていても、フレンドがオンラインになった時に通知が届きます","「オンライン」の画面の「スマホに通知」でONにできます。フレンドごとのON/OFFは🔔で切りかえ"],n:"iPhoneは、ホーム画面に置いたアプリ版で開いた時だけONにできます"}]},
 {id:"1231-2",d:"12/31",h:"SP技を元にもどしました",s:[
  {t:"HPを払う技",rows:[["鉄のかくご","盾3つ","盾2つ","down"],["心頭めっきゃく","♥1","♥3","down"]]},
  {t:"SP技：前の数字にもどしました",rows:[["まもりの構え","盾3つ","盾1つ","down"],["一点突き","⚡3","⚡2","up"],["毒ばり","⚡3","⚡2","up"],["刀飛ばし","⚡3","⚡2","up"],["呪い解放","⚡3","⚡2","up"],["追いかけ弾","⚡4","⚡3","up"],["みねうち","混乱30%","混乱50%","up"],["はさみ撃ち","⚡2・威力3","⚡3・威力2","down"],["おどかし波","⚡2","⚡3","down"],["封じの札","⚡2・威力1","⚡3・威力2",""],["からみヅタ","⚡2・威力1","⚡3・威力2",""],["よろい割り","⚡2・威力1","⚡3・威力2",""],["どろぼう手","威力3","威力2","down"],["とどめの一撃","HP3以下で+3","HP3以下で+2","down"]],n:"応急処置は⚡3のままです。⚡2だと、回復し続ける戦い方が強くなりすぎるためです"},
@@ -2354,6 +2357,45 @@ raidSim=(n,games,hp,miss=.2)=>{const keep=[P,turn,players,sdOn];let win=0,turns=
  [P,turn,players,sdOn]=keep;se=s;flash=f;return{n,win:Math.round(100*win/games),turns:+(turns/games).toFixed(1)}};
 return main})();
 const moveBeforeRaid=move;move=function(i,to){const before=P[i].pos;moveBeforeRaid(i,to);if(RAIDG&&!i&&P[0].pos!=before)raidMoved?.()};
+/* ===== フレンドと通知。サーバー（server/ フォルダ）の住所が入っている時だけ動く ===== */
+const PUSHURL=window.TESTPUSH||"https://bodobato-push.mizuk11300330w.workers.dev";
+const FR=(()=>{
+ const on=!!PUSHURL,f={on,data:{friends:[],out:[],in:[],subs:0},state:on?"wait":"off",draft:"",msg:""};if(!on)return f;
+ const ABC="abcdefghjkmnpqrstuvwxyz23456789",rnd=(n,g)=>[...crypto.getRandomValues(new Uint8Array(n))].map(g).join("");
+ let me=null;try{const v=JSON.parse(localStorage.getItem("bb-fid"));if(/^[a-hjkmnp-z2-9]{10}$/.test(v?.id)&&/^[0-9a-f]{64}$/.test(v?.key))me=v}catch{}
+ if(!me){me={id:rnd(10,b=>ABC[b%ABC.length]),key:rnd(32,b=>b.toString(16).padStart(2,"0"))};try{localStorage.setItem("bb-fid",JSON.stringify(me));saveCopy()}catch{}}
+ f.id=me.id;f.code=(me.id.slice(0,5)+"-"+me.id.slice(5)).toUpperCase();
+ const ERR={none:"そのコードの人は見つかりませんでした",self:"自分には送れません",wait:"今は申請できません。相手からの申請を待ってね",full:"フレンドは50人までです",many:"申請が多すぎます。少し待ってからもう一度",sub:"この端末では通知を登録できませんでした"};
+ const who=()=>({hide:!HALL.show,name:cleanName(f.name?.()??MYNAME),look:f.look?.()??LOOKS[0]});
+ const okCard=c=>c&&/^[a-hjkmnp-z2-9]{10}$/.test(c.id)?{id:c.id,name:cleanName(String(c.name||""))||"名無し",look:cleanLook(c.look),on:!!c.on,ago:c.ago|0,note:!!c.note}:null;
+ let known=null,busy=false;
+ async function api(op,x={}){let j=null;try{const r=await fetch(PUSHURL+"/api",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({op,...me,...who(),...x}),signal:AbortSignal.timeout?.(12000)});j=await r.json();
+   if(j.err=="hello"&&op!="hello"){await api("hello");return api(op,x)}}catch{f.state="off";f.redraw?.();return false}
+  if(j.err){f.state="on";f.msg=ERR[j.err]||"うまくいきませんでした。もう一度ためしてね";flash(f.msg,"count");f.redraw?.();return false}
+  for(const k of["friends","out","in"])f.data[k]=(Array.isArray(j[k])?j[k]:[]).map(okCard).filter(Boolean);f.data.subs=j.subs|0;f.vapid=j.vapid;f.state="on";f.data.friends.sort((a,b)=>b.on-a.on||a.ago-b.ago);
+  /* ゲームを開いている間は、画面の中で知らせる */
+  const now=new Set(f.data.friends.filter(c=>c.on).map(c=>c.id)),ask=new Set(f.data.in.map(c=>c.id));
+  if(known){for(const c of f.data.friends)if(c.on&&!known.now.has(c.id)&&c.note)f.toast?.(`🟢 ${c.name} さんがオンラインになりました`);for(const c of f.data.in)if(!known.ask.has(c.id))f.toast?.(`🤝 ${c.name} さんからフレンド申請が来ました`)}
+  known={now,ask};f.redraw?.();return true}
+ f.rel=id=>f.data.friends.some(c=>c.id==id)?"friend":f.data.out.some(c=>c.id==id)?"out":f.data.in.some(c=>c.id==id)?"in":"";
+ f.ask=async id=>{const r=f.rel(id);if(await api("ask",{to:id})){se("coin");flash(r=="in"||f.rel(id)=="friend"?"🤝 フレンドになりました！":"フレンド申請を送りました","count");return true}};
+ f.drop=id=>api("drop",{to:id});f.note=(id,v)=>api("note",{to:id,on:v});
+ f.byCode=async t=>{const id=String(t).normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,"");if(!/^[a-hjkmnp-z2-9]{10}$/.test(id)){flash("コードは10文字です","count");return}if(await f.ask(id))f.draft="";f.redraw?.()};
+ /* ---- スマホの通知 ---- */
+ const can=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window,bytes=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)),want=v=>{try{if(v==null)return localStorage.getItem("bb-push")=="1";localStorage.setItem("bb-push",v?"1":"0")}catch{return false}};
+ f.push=()=>!can()?APP.ios&&!APP.standalone?"app":"no":Notification.permission=="denied"?"denied":want()&&Notification.permission=="granted"?"on":"off";
+ async function sub(test){const reg=await navigator.serviceWorker.ready,k=bytes(f.vapid);let s=await reg.pushManager.getSubscription();
+  /* サーバーの鍵が変わっていたら、登録し直す */
+  if(s){const o=s.options?.applicationServerKey;if(o&&String(new Uint8Array(o))!=String(k)){await s.unsubscribe();s=null}}
+  s=s||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});return api("sub",{sub:s.toJSON(),test})}
+ f.setPush=async v=>{if(busy)return;busy=true;try{if(!v){want(false);await api("unsub");try{await(await(await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe()}catch{}}
+   else{const p=await Notification.requestPermission();if(p!="granted"){flash("通知が許可されませんでした","count")}else{want(true);if(!await sub(true)){want(false)}else flash("🔔 通知をONにしました","count")}}}catch(e){want(false);flash("通知をONにできませんでした。電波のいい所でもう一度","count")}busy=false;f.redraw?.()};
+ /* ---- 合図：開いている間は1分ごと、閉じる時に1回 ---- */
+ let first=true,away=0;const beat=async()=>{if(document.hidden)return;const h=first;if(await api(h?"hello":"beat")&&h){first=false;if(f.push()=="on")sub().catch(()=>{})}};
+ const bye=()=>{away=Date.now();try{navigator.sendBeacon(PUSHURL+"/api",new Blob([JSON.stringify({op:"bye",...me})],{type:"text/plain"}))}catch{}};
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)bye();else beat()});addEventListener("pagehide",()=>{if(!document.hidden)bye()});
+ f.beat=beat;setTimeout(beat,600);setInterval(beat,60000);return f})();
+
 /* ===== オンライン一覧・招待・観戦 ===== */
 (async()=>{
  const R=await roomReady;if(!R||!R.peers||!R.presence)return;
@@ -2393,14 +2435,36 @@ const moveBeforeRaid=move;move=function(i,to){const before=P[i].pos;moveBeforeRa
    const reply=ok=>{asked=null;pop_.hidden=true;R.presence({ans:{to:p.peer,n:v.n,ok}});if(ok)playInvite(v.key,false)};
    se("coin");notice(`${nameOf_(p)} さんから対戦の招待が来ました！（今の編成で戦います）`,button("対戦する",()=>reply(true),"go"),button("ことわる",()=>reply(false)));return}}
 
+ /* --- フレンド --- */
+ const ago=m=>m<60?`${Math.max(1,m)}分前`:m<1440?`${m/60|0}時間前`:`${m/1440|0}日前`,face_=look=>{const pic=el("img");LOOKS[98]=cleanLook(look);pic.src=charArt(98,"sword","",true);pic.alt="";return pic};
+ let gone="";
+ function friends(){if(!FR.on)return[];const d=FR.data,out=[el("h3",`🤝 フレンド（${d.friends.length}人）`,"olt")],ps=others(),busy=!free(state());
+  const line=(c,sub)=>{const r=el("div",null,"olr"),w=el("div");w.append(el("b",c.name),el("small",sub));r.append(face_(c.look),w);return r};
+  if(FR.state=="off")out.push(el("p","フレンドの情報を読みこめません。電波のいい所で開き直してください"));
+  for(const c of d.in){const r=line(c,"フレンド申請が来ています");r.append(button("承認",()=>FR.ask(c.id),"go"),button("ことわる",()=>FR.drop(c.id)));out.push(r)}
+  for(const c of d.friends){const p=ps.find(p=>p.presence.fid==c.id),s=p?.presence.st,r=line(c,c.on?`🟢 ${s?LABEL[s]||"オンライン":"オンライン"}`:c.ago>260000?"":`${ago(c.ago)}にオンライン`);
+   if(p&&free(s)&&!busy&&HALL.show)r.append(button("招待",()=>invite(p),"go"));else if(p&&s=="battle"&&HALL.show)r.append(button("観戦",()=>watch_(p),"go"));
+   const n=button(c.note?"🔔":"🔕",()=>FR.note(c.id,!c.note),"olb1");n.setAttribute("aria-label",`${c.name}さんのオンライン通知は${c.note?"ON":"OFF"}`);
+   const x=button(gone==c.id?"本当にやめる":"✕",()=>{if(gone==c.id){gone="";FR.drop(c.id)}else{gone=c.id;list();setTimeout(()=>{if(gone==c.id){gone="";if(!panel.hidden)list()}},3000)}},"olb1");x.setAttribute("aria-label",`${c.name}さんとフレンドをやめる`);r.append(n,x);out.push(r)}
+  for(const c of d.out){const r=line(c,"申請中（承認を待っています）");r.append(button("取り消す",()=>FR.drop(c.id)));out.push(r)}
+  if(!d.friends.length&&!d.in.length&&!d.out.length&&FR.state!="off")out.push(el("p","下の「オンラインの人」か、フレンドコードで申請できます。相手が承認すると、フレンドになります。"));
+  const st=FR.push(),box=el("div",null,"olme"),sw=button(st=="on"?"ON":"OFF",()=>st=="app"?APP.guide():FR.setPush(st!="on"),st=="on"?"sel":"");if(st=="no"||st=="denied")sw.disabled=true;
+  box.append(el("b","スマホに通知"),sw,el("small",st=="on"?"ゲームを閉じていても、フレンドがオンラインになると通知が届きます。相手ごとのON/OFFは🔔で変えられます":st=="app"?"iPhoneは、ホーム画面に置いたアプリ版で開くとONにできます（押すと、やり方が出ます）":st=="denied"?"通知が止められています。スマホの設定で、このアプリの通知を許可してください":st=="no"?"この端末やブラウザは、通知に対応していません":"ONにすると、ゲームを閉じていても、フレンドがオンラインになった時に通知が届きます"));out.push(box);
+  const cd=el("div",null,"olme olc"),inp=el("input");inp.id="frc";inp.placeholder="相手のコード";inp.maxLength=14;inp.autocomplete="off";inp.autocapitalize="characters";inp.value=FR.draft;inp.oninput=()=>FR.draft=inp.value;inp.setAttribute("aria-label","相手のフレンドコード");
+  const cp=button("コピー",async()=>{try{await navigator.clipboard.writeText(FR.code);flash("コピーしました","count")}catch{flash("長押しでコピーしてね","count")}});cd.append(el("b","自分のコード"),el("code",FR.code),cp,inp,button("申請",()=>FR.byCode(FR.draft),"go"));out.push(cd);return out}
+ if(FR.on){FR.name=()=>watching?keep.name:MYNAME;FR.look=()=>watching?keep.looks[0]:LOOKS[0];FR.redraw=()=>{if(!panel.hidden){const a=document.activeElement?.id=="frc",y=panel.scrollTop;list();panel.scrollTop=y;if(a){const i=$("#frc");i.focus();i.setSelectionRange(99,99)}}};
+  /* 対戦中にじゃまをしないよう、上に小さく出す */
+  const tq=[];let tb=null;FR.toast=t=>{tq.push(t);if(!tb)nextT()};const nextT=()=>{const t=tq.shift();if(!t){tb=null;return}tb=el("button",t,"olto");tb.onclick=()=>{const s=state();if(free(s)||s=="prep"){tq.length=0;panel.hidden=false;list()}tb?.remove()};document.body.append(tb);if(!document.body.classList.contains("plan"))se("coin");const b=tb;setTimeout(()=>{b.remove();nextT()},4000)}}
+
  /* --- 一覧 --- */
  function list(){const ps=others(),busy=!free(state());
   const rows=ps.map(p=>{const s=p.presence.st,row=el("div",null,"olr"),who=el("div"),pic=el("img");LOOKS[98]=cleanLook(p.presence.look);pic.src=charArt(98,"sword","",true);pic.alt="";row.append(pic);
    who.append(el("b",nameOf_(p)+(p.isMe?"（自分の別の画面）":"")),el("small",(LABEL[s]||"オンライン")+(s=="battle"&&p.presence.foe?`（vs ${cleanName(p.presence.foe)}）`:"")));row.append(who);
-   if(!HALL.show);else if(s=="battle")row.append(button("観戦する",()=>watch_(p),"go"));else if(free(s)&&!busy)row.append(button("招待する",()=>invite(p),"go"));return row});
-  const head=el("div",null,"olh");head.append(el("b","オンラインの人"),button("✕",()=>panel.hidden=true));
+   if(!HALL.show);else if(s=="battle")row.append(button("観戦する",()=>watch_(p),"go"));else if(free(s)&&!busy)row.append(button("招待する",()=>invite(p),"go"));
+   const fid=p.presence.fid;if(FR.on&&!p.isMe&&HALL.show&&/^[a-hjkmnp-z2-9]{10}$/.test(fid)&&fid!=FR.id){const q=FR.rel(fid);if(q=="friend")who.querySelector("b").prepend("🤝 ");else row.append(q=="out"?el("small","申請中"):button(q=="in"?"承認":"＋フレンド",()=>FR.ask(fid)))}return row});
+  const head=el("div",null,"olh");head.append(el("b",FR.on?"フレンド・オンライン":"オンラインの人"),button("✕",()=>panel.hidden=true));
   const me=el("div",null,"olme"),mb=button(HALL.show?"ON":"OFF",()=>{HALL.setShow(!HALL.show);list()},HALL.show?"sel":"");me.append(el("b","自分も表示する"),mb,el("small",HALL.show?"このゲームを開いている人みんなに、名前とキャラが見えます。本名は使わないでね":"ONにすると、招待と観戦ができます"));
-   panel.replaceChildren(head,me,...HALL.state!="on"?[el("p",HALL.state=="off"?"つながっていません。電波のいい所で開き直してください":"確認中…")]:rows.length?rows:[el("p","今は、ほかにだれもいません。友達がこのゲームを開くと、ここに表示されます。")])}
+   panel.replaceChildren(head,...friends(),...FR.on?[el("h3","🌐 オンラインの人","olt")]:[],me,...HALL.state!="on"?[el("p",HALL.state=="off"?"つながっていません。電波のいい所で開き直してください":"確認中…")]:rows.length?rows:[el("p","今は、ほかにだれもいません。友達がこのゲームを開くと、ここに表示されます。")])}
  window.openOnline=()=>{se("tap");panel.hidden=!panel.hidden;if(!panel.hidden)list()};window.onCount=()=>`いま <b>${others().length+(HALL.show?1:0)}人</b>`;
 
  /* --- 観戦される側：見ている人がいる時だけ、盤面の情報を送る --- */
@@ -2432,14 +2496,14 @@ const moveBeforeRaid=move;move=function(i,to){const before=P[i].pos;moveBeforeRa
 
  let lastList="";
  setInterval(()=>{const st=state(),mine=me_();if(!mine)return;
-  const patch={name:cleanName(watching?keep.name:MYNAME),look:watching?keep.looks[0]:LOOKS[0],st,foe:st=="battle"?cleanName(FNAME):null};
+  const patch={name:cleanName(watching?keep.name:MYNAME),look:watching?keep.looks[0]:LOOKS[0],st,foe:st=="battle"?cleanName(FNAME):null,...FR.on?{fid:FR.id}:{}};
   const pj=JSON.stringify(patch);if(pj!=lastN){lastN=pj;R.presence(patch)}
   const w=others().filter(p=>p.presence.watch==mine).length;if(w>watchers&&st=="battle")flash(`👀 観戦されています（${w}人）`,"count");watchers=w;
   const f=st=="battle"||st=="done"?frame(st):(lastBoard=null);const out=w&&f?f:null,j=out?JSON.stringify(out):"";
   if(j!=frSent){frSent=j;R.presence({fr:out}).catch(()=>{})}
   checkInvites();if(watching)show_();
   const show=st=="home"||st=="prep";if(!show)panel.hidden=true;const cn=$("#onn"),ct=onText();if(cn&&cn._h!=ct){cn._h=ct;cn.innerHTML=ct}
-  if(!panel.hidden){const k=JSON.stringify(others().map(p=>[p.peer,p.presence.name,p.presence.st,p.presence.foe,p.presence.look]))+st+HALL.state;if(k!=lastList){lastList=k;list()}}else lastList=""},300);
+  if(!panel.hidden){const k=JSON.stringify(others().map(p=>[p.peer,p.presence.name,p.presence.st,p.presence.foe,p.presence.look,p.presence.fid]))+st+HALL.state;if(k!=lastList){lastList=k;list()}}else lastList=""},300);
 })();
 
 /* ===== バランス調整（自動対戦の結果をもとに数字を決めた） ===== */
@@ -2480,7 +2544,7 @@ r(A,"kiai","t","SPを4回復","SPを3回復");r(A,"hpfeed","t","SPを3回復","S
 
 ownInit();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 17:04-188693";let updAt=0;
+const APPV="12/31 17:46-24a4af";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
