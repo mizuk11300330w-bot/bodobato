@@ -992,6 +992,8 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"0102-1",d:"1/2",h:"「つよい」と「鬼」を少し弱くしました",s:[
+ {t:"CPUの強さ",l:["<b>鬼</b>：前の「つよい」と同じ強さになりました（HP+3とSP回復+1はなし）","<b>つよい</b>：前より少し弱くなりました。ときどき、よけるのや技選びでミスをします","もらえるコインは、そのままです"]}]},
 {id:"1231-7",d:"12/31",h:"もらえるコインが増えました",s:[
  {t:"CPU戦のコイン（勝ち／負け）",rows:[["よわい","2／1","5／2","up"],["ふつう","5／1","10／3","up"],["つよい","8／2","15／5","up"],["鬼","15／3","20／7","up"]]}]},
 {id:"1231-6",d:"12/31",h:"武器の調整とおわびコイン",s:[
@@ -1184,7 +1186,7 @@ function loadout(){return new Promise(res=>{document.body.className="plan load";
  const full=deckOK,OK_=k=>OWN[tab=="w"?"w":tab=="set"?"f":"a"].includes(k);
  const slot=(k,extra="",tag="")=>k?`<button class="lo-slot ${cur==k?"cur":""} ${extra}" data-slot="${k}">${img(k)}${tag}</button>`:`<span class="lo-slot empty">＋</span>`;
  const home=()=>{const ok=full(),mini_=k=>img(k);
-  return `<div class="lo-home">${img("title","ttl")}${APP.join?`<div class="invite">友だちからの招待！ 編成を決めたら「友だちの部屋に入る」</div>`:""}${APP.banner()}<div class="modes"><button data-mode="cpu" class="${MODE=="cpu"?"sel":""}">🤖 CPUと対戦</button><button data-mode="net" class="${MODE=="net"?"sel":""}">👥 フレンドと対戦</button></div><button class="onl" id="onl"><i></i><span>オンライン</span><span id="onn">${onText()}</span><em>見る</em></button>${loginBtn()}<button class="gbt" id="gbt"><span>🎰 ガチャ</span>${freeLeft()?`<em class="gn">無料 あと${freeLeft()}回</em>`:OWN.coin>=COST?`<em class="gn">引ける！</em>`:""}<b>🪙 ${OWN.coin}</b></button>${MODE!="cpu"?"":`<div class="tab">CPUの強さ</div><div class="list row" style="min-height:0">${["よわい","ふつう","つよい","👹鬼"].map((n,i)=>`<button data-lv="${i}" class="${LV==i?"sel":""}" style="flex:1">${n}</button>`).join("")}</div>${LV==2?'<small class="oni">つよい：こちらの逃げ先とSPを読んで攻撃。相性のいい技と床を持ち込みます</small>':LV==3?'<small class="oni">鬼：つよいの頭脳に加えて、相手のHP+3、SP回復+1</small>':""}`}
+  return `<div class="lo-home">${img("title","ttl")}${APP.join?`<div class="invite">友だちからの招待！ 編成を決めたら「友だちの部屋に入る」</div>`:""}${APP.banner()}<div class="modes"><button data-mode="cpu" class="${MODE=="cpu"?"sel":""}">🤖 CPUと対戦</button><button data-mode="net" class="${MODE=="net"?"sel":""}">👥 フレンドと対戦</button></div><button class="onl" id="onl"><i></i><span>オンライン</span><span id="onn">${onText()}</span><em>見る</em></button>${loginBtn()}<button class="gbt" id="gbt"><span>🎰 ガチャ</span>${freeLeft()?`<em class="gn">無料 あと${freeLeft()}回</em>`:OWN.coin>=COST?`<em class="gn">引ける！</em>`:""}<b>🪙 ${OWN.coin}</b></button>${MODE!="cpu"?"":`<div class="tab">CPUの強さ</div><div class="list row" style="min-height:0">${["よわい","ふつう","つよい","👹鬼"].map((n,i)=>`<button data-lv="${i}" class="${LV==i?"sel":""}" style="flex:1">${n}</button>`).join("")}</div>${LV==2?'<small class="oni">つよい：こちらの逃げ先とSPを読んで攻撃。ときどきミスもします</small>':LV==3?'<small class="oni">鬼：読みが正確で、ジャスト回避も上手。ミスはほとんどしません</small>':""}`}
   <button class="lo-deck" id="edit"><span class="lo-h">いまの編成<em>✏️ 変える</em></span>
    <span class="lo-r"><i>武器</i>${LD.w?mini_(LD.w):"<b>なし</b>"}<i>必殺</i>${LD.w?mini_(W[LD.w].ult):"<b>なし</b>"}</span>
    <span class="lo-r"><i>技</i>${LD.atk.map(mini_).join("")}${LD.atk.length<4?`<b>あと${4-LD.atk.length}</b>`:""}</span>
@@ -1489,7 +1491,7 @@ async function showClash(lost){if(!lost.length){await say("床がセットされ
  mid(`<h2 class="${lose&&!win?"lost":""}">${win&&lose?"マウント合戦！":win?"上書き成功！<br>マウント！":lose?"マウントされた！":"設置できない床あり"}</h2><div class="bord">${lost.map(x=>`<div>${bd(x.side)}「${at(x.k)}」<small>${x.full?(x.o?"相手の床は上限で置けなかった":F[x.f].n+"は上限で置けませんでした"):x.o?"あなたの床が上書き！ 相手の床は消えた":F[x.f].n+"は相手に上書きされた…"}</small></div>`).join("")}</div>`);await sleep(3200)}
 const basePlan=cpuPlan;cpuPlan=function(i=1,lv=LV){const p=P[i],u=p.ult>=ULT&&!(p.sk=="ult4"&&p.hp>p.mhp-4),r=basePlan(i,lv);if(!u)return r;p.ult=0;r.splice(2).forEach(q=>{p.sp=Math.min(p.max,p.sp+A[q.k].c);p.hp+=A[q.k].hc||0});return[{k:p.sk,at:p.sk=="ult2"?[1,3,4,5,7][R(5)]:p.sk=="ult9"?[0,2,6,8][R(4)]:p.sk=="uham"?[0,1,3,4][R(4)]:4},...r]};
 // CPUがジャスト回避を狙う確率（よわい・ふつう・つよい・鬼）
-const CPU_JUST=[.05,.3,.6,.85];
+const CPU_JUST=[.05,.3,.45,.6];
 function cpuDodge(cells,j=1,dur=1300,dmg){const p=P[j],id=run;p.aim=0;if(p.root)return;
  if(!cells.includes(p.pos)||!(dmg>=p.hp&&LV>0&&j==1)&&Math.random()<[.4,.15,.02,0][j==1?LV:1])return;
  const path=escape(p,p.pos,cells);if(!path)return;// 狙うときは当たる直前まで待ってから動く
@@ -1506,7 +1508,7 @@ function smartPlan(i,lv){const me=P[i],foe=P[1-i],locked=seals(me),usable=me.atk
  if(me.ult>=ULT&&me.sk&&A[me.sk]&&!(me.sk=="ult4"&&me.hp>me.mhp-4))usable.push(me.sk);
  const acts=[];for(const k of usable)for(const at of(A[k].aim?[0,1,2,3,4,5,6,7,8]:[4]))acts.push({k,at});
  const cost=has(foe,"light")?0:has(foe,"slow")?2:1,psn=has(foe,"poison"),root=foe.root,wall=foe.cell.map(c=>c.f=="block"),fv=foe.cell.map(c=>bad(c,i));
- const MISS=[.45,.3,.22,.18][lv],memo={}; // 相手がよけそこなう見込み
+ const MISS=[.45,.3,.22,.22][lv],memo={}; // 相手がよけそこなう見込み
  const attack=(a,at,k,st,up,first)=>{const N=a.steps||1;let{d,sp,hp,sh,fs}=st,val=0,any=1;const vf={...foe,st:fs};
   for(let m=0;m<N&&hp>0;m++){let top=0;for(let c=1;c<9;c++)if(d[c]>d[top])top=c;
    const cells=a.stage?a.stage(m,at,i,d[4]>=d[top]?4:top):a.x(at),nd=Array(9).fill(0),g=sh;let ph=0,used=0,floor=0;
@@ -1527,7 +1529,7 @@ function smartPlan(i,lv){const me=P[i],foe=P[1-i],locked=seals(me),usable=me.atk
  let best=[],bs=-1e9;const start={d:[0,0,0,0,1,0,0,0,0],sp:foe.sp,hp:foe.hp,sh:W[me.w].ig?0:shield(foe),fs:foe.st};
  const keep=Math.min(6,Math.max(0,me.sp-3)),canAtk=usable.some(k=>A[k].p&&!A[k].hc&&A[k].c<=me.sp-keep);
  const search=(plan,used,hpu,st,v,up,flags)=>{const left=me.sp-used,dead=st.hp<=.4;
-  const score=v+keepW*Math.min(left,6,extraMax)+(dead?60:0)+(plan.some(q=>A[q.k].p)?1:canAtk?-2.5:0)+Math.random()*(lv>2?.05:.25);
+  const score=v+keepW*Math.min(left,6,extraMax)+(dead?60:0)+(plan.some(q=>A[q.k].p)?1:canAtk?-2.5:0)+Math.random()*(lv==2?1.5:.25);
   if(score>bs){bs=score;best=plan}
   if(plan.length>2||dead)return;
   for(const q of acts){const a=A[q.k];if(a.c>left-(a.c?keep:0)||a.hc&&hpu+a.hc>=me.hp)continue;if(a.ult&&flags.ult)continue;
@@ -1566,7 +1568,7 @@ function simPath(p,j,path){let sp=p.sp,slow=has(p,"slow"),light=has(p,"light"),p
   if(f=="poison")ps++;if(f=="bomb")loss+=2;if(f=="heal2")loss-=Math.min(2,p.mhp-p.hp+loss);if(f=="clean")ps=0;
   if(f=="curse"&&++curse>=3)loss+=99;if(f=="glue"&&n<path.length-1)val-=4}
  return{loss,val,spent:p.sp-sp}}
-function smartDodge(cells,j,dur,dmg){const p=P[j],id=run;p.aim=0;if(p.root||!cells.includes(p.pos)||dmg==0)return;
+function smartDodge(cells,j,dur,dmg){const p=P[j],id=run;p.aim=0;if(p.root||!cells.includes(p.pos)||dmg==0||j==1&&LV==2&&!(dmg>=p.hp)&&Math.random()<.1)return;
  let best=null,bs=-1e9,bl=0;const go=(at,path)=>{if(path.length&&!cells.includes(at)){const r=simPath(p,j,path);
    if(r){const exits=NEI[at].filter(n=>p.cell[n].f!="block").length,sc=r.val+exits*.35-r.spent*.8-Math.max(0,r.loss)*6;if(sc>bs){bs=sc;best=path;bl=r.loss}}}
   if(path.length<2)for(const n of NEI[at])if(p.cell[n].f!="block"&&!path.includes(n))go(n,[...path,n])};go(p.pos,[]);
@@ -1636,7 +1638,7 @@ async function attack(i,plan,id){const a=P[i],t=P[1-i];t.pos=4;closeInfo();draw(
 async function start(){const id=++run;await loadout();if(id!=run)return;return cpuPlay(id)}
 async function cpuPlay(id){
  sdOn=SD;FNAME="CPU";
- const ws=Object.keys(W);P=[fighter(LD.w,LD.atk,[...LD.set],LD.ult),fighter(ws[R(ws.length)],some(Object.keys(A).filter(k=>!A[k].own),4),some(Object.keys(F),5),ULTS[R(ULTS.length)])];if(LV>=2){const[a,b]=smartDeck();P[1].atk=a;P[1].set=b}if(LV==3){const f=P[1];f.boss=1;f.hp+=3;f.mhp+=3}
+ const ws=Object.keys(W);P=[fighter(LD.w,LD.atk,[...LD.set],LD.ult),fighter(ws[R(ws.length)],some(Object.keys(A).filter(k=>!A[k].own),4),some(Object.keys(F),5),ULTS[R(ULTS.length)])];if(LV>=2){const[a,b]=smartDeck();P[1].atk=a;P[1].set=b}
  const first=R(2);FIRST=first;STAT=newStat();draw();mood="battle";beat=0;
  mid(`<div class="coin ${first?"r":"u"}">${img(first?"en":"me")}</div>`);se("coin");await sleep(1200);if(id!=run)return;await say(`${nm(first)}が先攻！`,900);
  for(turn=1;id==run;turn++){FIRST=turn%2?first:1-first;P.forEach(p=>{p.sp=Math.min(p.max,p.sp+(turn>1?3+(p.boss||0):0));p.pos=4;p.moved=0;p.root=0});P.forEach((p,i)=>wTurn(p,P[1-i]));draw();$("#tn").textContent="TURN "+turn;await say(`TURN ${turn}<small>${nm(FIRST)}が先攻</small>`,900);if(id!=run)return;if(sdOn&&turn>5){mood="sudden";document.documentElement.classList.add("sd");se("sudden");await say(`サドンデス！<br>威力+${turn-5}`,1300)}await happen(turn>1?HAP:0);if(id!=run)return;await ban("bset");if(id!=run)return;
@@ -2573,7 +2575,7 @@ r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。技�
 
 ownInit();giftTake();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="12/31 21:01-3ebf74";let updAt=0;
+const APPV="1/2 22:17-652181";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
