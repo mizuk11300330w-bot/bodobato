@@ -992,6 +992,8 @@ setInterval(loginCheck,15000);document.addEventListener("visibilitychange",login
 /* ===== アップデートのお知らせ。公開するたびに、NEWS の先頭に1つ足す（id は重ならないように） ===== */
 /* rows は [名前, 前, 今, "up"強くなった / "down"弱くなった / ""] */
 const NEWS=[
+{id:"0102-2",d:"1/2",h:"アップデートの補填",s:[
+ {t:"🎁 プレゼント",l:["前から遊んでくれている人へ、<b>まだ持っていない武器と技を1つずつ</b>（ランダム）くばりました"],got:"0102-2",n:"全部持っている人には、代わりに1つにつき10コインを入れました"}]},
 {id:"0102-1",d:"1/2",h:"「つよい」と「鬼」を少し弱くしました",s:[
  {t:"CPUの強さ",l:["<b>鬼</b>：前の「つよい」と同じ強さになりました（HP+3とSP回復+1はなし）","<b>つよい</b>：前より少し弱くなりました。ときどき、よけるのや技選びでミスをします","もらえるコインは、そのままです"]}]},
 {id:"1231-7",d:"12/31",h:"もらえるコインが増えました",s:[
@@ -1020,17 +1022,20 @@ const NEWS=[
 {id:"1231-1",d:"12/31",h:"覚醒とHP技の調整",s:[{l:["覚醒：攻撃力+2→+1、盾2→1","HPを払う技の多くを♥1ずつ重くしました","気合いため：♥2で⚡+4 → ♥3で⚡+3","チュートリアルに、⚡の回復・床の上書き・マウント・HP技を追加"]}]},
 {id:"1230-1",d:"12/30",h:"ログインボーナス",s:[{l:["毎日0時に、コインや好きな武器・技・床がもらえます"]}]},
 {id:"1229-1",d:"12/29",h:"ガチャとコイン",s:[{l:["武器・技・床のガチャと、対戦でもらえるコインとスキン","武器・技・床・コインのバランス調整"]}]}];
-/* 配布：id ごとに1回だけ。前から遊んでいる人にだけ配る（はじめての人は受け取りずみにする） */
-const GIFTS=[["1231-5",10],["1231-6",10]];
+/* GIFTS の2つ目：数字＝コイン、文字＝持っていない品をランダムに1つずつ（w=武器 a=技 f=床。全部持っていたら10コイン）。
+   配布：id ごとに1回だけ。前から遊んでいる人にだけ配る（はじめての人は受け取りずみにする） */
+const GIFTS=[["1231-5",10],["1231-6",10],["0102-2","wa"]];
+const gotLoad=()=>{try{const v=JSON.parse(localStorage.getItem("bb-got"));return v&&typeof v=="object"?v:{}}catch{return{}}};
+const gotHTML=id=>{const l=gotLoad()[id];return Array.isArray(l)?l.filter(x=>x=="coin"||GK[x[0]]?.[2]()[x.slice(2)]).map(x=>{if(x=="coin")return`<div class="irow"><div>🪙 10コイン</div></div>`;const k=x.slice(2),o=GK[x[0]][2]()[k];return`<div class="irow">${img(k)}<div><small>${GK[x[0]][0]}をもらった！</small>${o.n}<small>${o.t}</small></div></div>`}).join(""):""};
 function giftTake(){let g=[];try{const v=JSON.parse(localStorage.getItem("bb-gift"));if(Array.isArray(v))g=v}catch{}
  const left=GIFTS.filter(x=>!g.includes(x[0]));if(!left.length)return;ownLoad();loginLoad();
  const old=OWN.w.length+OWN.a.length+OWN.f.length+OWN.s.length||LOGIN.n;try{localStorage.setItem("bb-gift",JSON.stringify([...g,...left.map(x=>x[0])]))}catch{return}
- if(old){for(const x of left)OWN.coin+=x[1];ownSave()}else saveCopy()}
+ if(old){const got=gotLoad();for(const[id,v]of left){if(typeof v=="number"){OWN.coin+=v;continue}got[id]=[...v].map(k=>{const p=GK[k][1]().filter(x=>!OWN[k].includes(x));if(!p.length){OWN.coin+=COST;return"coin"}const x=p[R(p.length)];OWN[k].push(x);return k+":"+x})}ownSave();try{localStorage.setItem("bb-got",JSON.stringify(got))}catch{}}else saveCopy()}
 let newsSeen="";
 const newsLoad=()=>{try{newsSeen=localStorage.getItem("bb-news")||newsSeen}catch{}return newsSeen},newsMark=()=>{newsSeen=NEWS[0].id;try{localStorage.setItem("bb-news",newsSeen);saveCopy()}catch{}};
 /* まだ見ていないお知らせ。はじめて遊ぶ人には出さない */
 const newsNew=()=>{const s=newsLoad();if(!s){if(OWN.w.length+OWN.a.length+OWN.f.length+OWN.s.length||LOGIN.n)return NEWS.slice(0,1);newsMark();return[]}const i=NEWS.findIndex(n=>n.id==s);return i<0?NEWS.slice(0,1):NEWS.slice(0,i)};
-const newsHTML=n=>`<div class="nh"><small>${n.d}</small><b>${n.h}</b></div>`+n.s.map(s=>`${s.t?`<h3>${s.t}</h3>`:""}${s.rows?`<div class="nrs">${s.rows.map(([k,a,b,u])=>`<div class="${u}"><span>${k}</span><s>${a}</s><i>→</i><b>${b}</b><em>${u=="up"?"強化":u=="down"?"弱体":"変更"}</em></div>`).join("")}</div>`:""}${s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${s.n?`<p class="nn">${s.n}</p>`:""}`).join("");
+const newsHTML=n=>`<div class="nh"><small>${n.d}</small><b>${n.h}</b></div>`+n.s.map(s=>`${s.t?`<h3>${s.t}</h3>`:""}${s.rows?`<div class="nrs">${s.rows.map(([k,a,b,u])=>`<div class="${u}"><span>${k}</span><s>${a}</s><i>→</i><b>${b}</b><em>${u=="up"?"強化":u=="down"?"弱体":"変更"}</em></div>`).join("")}</div>`:""}${s.l?`<ul>${s.l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${s.got?gotHTML(s.got):""}${s.n?`<p class="nn">${s.n}</p>`:""}`).join("");
 function openNews(next){document.querySelector("#gac")?.remove();const fresh=newsNew(),top=fresh.length?fresh:NEWS.slice(0,1),old=NEWS.filter(n=>!top.includes(n));newsMark();const el=document.createElement("div");el.id="gac";
  el.innerHTML=`<div class="gbox nbox"><div class="gh"><b>📣 ${fresh.length?"アップデートしました！":"お知らせ"}</b><button class="gx" aria-label="閉じる">✕</button></div><div class="nsc">${top.map(newsHTML).join("")}${old.length?`<details><summary>前のお知らせ</summary>${old.map(newsHTML).join("")}</details>`:""}</div><button class="go gdone">OK</button></div>`;
  el.onclick=e=>{if(e.target.closest(".gx,.gdone")){se("tap");el.remove();window.homeShow?.();next?.()}};document.body.append(el)}
@@ -2575,7 +2580,7 @@ r(ST,"guts",1,"（耐えると消える）","（耐えると消える）。技�
 
 ownInit();giftTake();
 /* 開いた時・もどってきた時・5分ごとに、新しい版が出ていないか確かめる。ホームにいる時だけ切り替える */
-const APPV="1/2 22:17-652181";let updAt=0;
+const APPV="1/2 22:20-cec375";let updAt=0;
 async function checkUpdate(force){if(!/^https?:$/.test(location.protocol)||!force&&Date.now()-updAt<20000)return;updAt=Date.now();let v;try{v=(await(await fetch("version.json?"+Date.now(),{cache:"no-store"})).json()).v}catch{return force&&flash("確かめられませんでした","count")}
  if(typeof v!="string"||v==APPV)return force&&flash("最新版です","count");const idle=()=>mood=="menu"&&!$("#info")&&!$("#gac")&&!$("#tut")&&!$("#olp:not([hidden])")&&!$("#oli:not([hidden])")&&!$("#lesson")&&!document.activeElement?.matches?.("input");
  let tried="";try{tried=sessionStorage.getItem("bb-upd")||""}catch{}if(tried==v&&!force)return;
